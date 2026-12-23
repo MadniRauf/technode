@@ -1,0 +1,19 @@
+{
+  "name": "technode-website",
+  "version": "1.0.0",
+  "description": "TechNode / Abdul Rauf website (static, in docs/)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/noto-nastaliq-urdu": "^5.3.1",
+    "bootstrap-icons": "^1.13.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

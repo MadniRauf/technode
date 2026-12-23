@@ -1,0 +1,188 @@
+// Writes the finished site into docs/. Run: npm run build
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { build, transform } from 'esbuild';
+import { site, products, courses, courseKinds, services, steps, work, reviews, videos } from './src/content.mjs';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const t = (p) => Array.isArray(p) ? `<span class="en">${esc(p[0])}</span><span class="ur" lang="ur">${esc(p[1]).replace(/\d{4}-\d{7}/, '<span class="num">$&</span>')}</span>` : esc(p);
+const icon = (n) => readFileSync(`node_modules/bootstrap-icons/icons/${n}.svg`, 'utf8').replace(/ width="16" height="16"/, '').replace('<svg', '<svg aria-hidden="true"').replace(/ class="[^"]*"/, '').replace(/\s*\n\s*/g, '');
+const wa = icon('whatsapp');
+const size = (name) => { const b = readFileSync(`docs/img/${name}.webp`), k = b.toString('latin1', 12, 16); // width and height, so nothing jumps while loading
+  if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (k === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; };
+const img = (name, alt, extra = 'loading="lazy"') => { const [w, h] = size(name); return `<img src="img/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}" ${extra}>`; };
+
+// every WhatsApp link carries its own message, in both languages
+const link = (m) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
+const about = (en, ur) => [`Assalam o Alaikum, I want details about ${en}.`, `السلام علیکم، مجھے ${ur} کے بارے میں معلومات چاہیے۔`];
+const hello = ['Assalam o Alaikum, I saw your website and want to ask something.', 'السلام علیکم، میں نے آپ کی ویب سائٹ دیکھی ہے، مجھے کچھ پوچھنا ہے۔'];
+const software = ['Assalam o Alaikum, I need software for my business.', 'السلام علیکم، مجھے اپنے کاروبار کے لیے سافٹ ویئر چاہیے۔'];
+const admission = ['Assalam o Alaikum, I want to take admission in a course.', 'السلام علیکم، مجھے کورس میں داخلہ لینا ہے۔'];
+const courseMsg = (c) => about(`the course: ${c.name[0]}`, `کورس ${c.name[1]}`);
+const href = (m) => `href="${esc(link(m[0]))}" data-wa-ur="${esc(link(m[1]))}" target="_blank" rel="noopener"`;
+const waBtn = (m, label = ['Ask on WhatsApp', 'واٹس ایپ پر پوچھیں'], cls = 'btn y') => `<a class="${cls}" ${href(m)}>${wa}<span>${t(label)}</span></a>`;
+const btn = (to, label) => `<a class="btn o" href="${to}">${t(label)}</a>`;
+
+const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
+const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}})(document.documentElement)`;
+
+function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '' }) {
+  const full = `<!doctype html>
+<html lang="en" dir="ltr"${theme && ` data-theme="${theme}"`}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${site.url}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${site.url}${file === 'index.html' ? '' : file}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>${early}</script><link rel="stylesheet" href="css/style.css">${head}
+</head>
+<body>
+${bare || `<a class="skip" href="#main">${t(['Skip to the content', 'سیدھا مواد پر جائیں'])}</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">${img('seal', '', '')}<span>Tech<b>Node</b></span></a>
+<nav aria-label="Main"><ul id="nav">${pages.slice(1).map(([f, n]) => `<li><a href="${f}"${f === file ? ' aria-current="page"' : ''}>${t(n)}</a></li>`).join('')}</ul></nav>
+<button class="lang" type="button"><span class="en">English</span><span class="ur" lang="ur">اردو</span></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t(['Menu', 'مینو'])}</button>
+</div></header>
+<main id="main">${body}</main>
+<footer class="end"><div class="wrap">
+<div><a class="brand" href="index.html">${img('seal', '', 'loading="lazy"')}<span>Tech<b>Node</b></span></a>
+<p>${t(['Software by Abdul Rauf (MCS), and computer courses at TechNode Computer Education & English Language Center.', 'عبدالرؤف (ایم سی ایس) کے سافٹ ویئر، اور ٹیکنوڈ کمپیوٹر ایجوکیشن اینڈ انگلش لینگویج سینٹر کے کورسز۔'])}</p>
+<p>${t(site.address)}</p>
+<div class="icons"><a ${href(ask)} aria-label="WhatsApp">${wa}</a>${site.social.map(([i, n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div></div>
+<div><h2>${t(['Software', 'سافٹ ویئر'])}</h2><ul>${products.map((p) => `<li><a href="${p.file}">${t(p.name)}</a></li>`).join('')}<li><a href="services.html">${t(['All services', 'تمام خدمات'])}</a></li></ul></div>
+<div><h2>${t(['TechNode', 'ٹیکنوڈ'])}</h2><ul>${pages.slice(5).map(([f, n]) => `<li><a href="${f}">${t(n)}</a></li>`).join('')}<li><a class="num" href="tel:+${site.whatsapp}">${site.phone}</a></li></ul></div>
+</div></footer>
+<a class="wa" ${href(ask)} aria-label="WhatsApp ${site.phone}">${wa}</a>`}
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
+`;
+  writeFileSync(`docs/${file}`, full);
+}
+
+const head = (h, p) => `<div class="head"><h2>${t(h)}</h2>${p ? `<p class="lead">${t(p)}</p>` : ''}</div>`;
+const stage = (kind, pic, alt) => `<div class="stage" data-stage="${kind}">${img(pic, alt, 'fetchpriority="high"')}</div>`;
+function film(id) {
+  const v = videos[id], own = existsSync(`docs/media/${id}.mp4`);
+  return own ? `<div class="film"><video controls preload="none" playsinline poster="media/${id}.webp" src="media/${id}.mp4" aria-label="${esc(v.t[0])}"></video></div>`
+    : `<div class="film"><button class="film yt" type="button" data-id="${id}" aria-label="Play: ${esc(v.t[0])}">${img('yt-' + id, '')}</button></div>`;
+}
+const films = (ids) => `<div class="films">${ids.map((id) => `<article>${film(id)}<h3><span>${t(videos[id].t)}</span>${videos[id].d ? `<span class="num">${videos[id].d}</span>` : ''}</h3></article>`).join('')}</div>`;
+const flow = (list) => `<ol class="flow">${list.map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol>`;
+const closing = (h, p, m, more = '') => `<section class="band"><div class="wrap">${head(h, p)}<div class="btns">${waBtn(m, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${more}</div></div></section>`;
+
+// ---- home
+page('index.html', {
+  title: 'Abdul Rauf | TechNode: business software and computer courses, Tando Adam',
+  desc: 'Hospital, catering and solar management software, custom software and websites, and computer courses in Tando Adam. WhatsApp 0300-3350311.',
+  body: `<section class="hero"><div class="wrap"><div>
+<h1><span class="en">Software that runs your business. <em>Courses that start your career.</em></span><span class="ur" lang="ur">سافٹ ویئر جو آپ کا کاروبار چلائے۔ <em>کورسز جو آپ کا مستقبل بنائیں۔</em></span></h1>
+<p class="lead">${t(['I am Abdul Rauf, MCS. I build management software and teach computer skills at TechNode in Tando Adam, with 25 years of experience.', 'میں عبدالرؤف، ایم سی ایس۔ ٹنڈو آدم میں ٹیکنوڈ پر کاروباری سافٹ ویئر بناتا اور کمپیوٹر سکھاتا ہوں، 25 سالہ تجربے کے ساتھ۔'])}</p>
+<div class="btns">${waBtn(hello, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${btn('#software', ['See the software', 'سافٹ ویئر دیکھیں'])}</div></div>
+${stage('core', 'hms-dashboard', 'Dashboard of the hospital management system')}</div></section>
+<section id="software"><div class="wrap">${head(['Three programs, each built for one trade', 'تین پروگرام، ہر ایک اپنے کام کے لیے'], ['Real screens, filled with practice data.', 'اصل سکرینیں، مشق کے ڈیٹا کے ساتھ۔'])}
+${products.map((p) => `<article class="prod" data-theme="${p.id}"><div><h3>${t(p.name)}</h3><p>${t(p.line)}</p><div class="btns">${btn(p.file, ['Look inside', 'اندر سے دیکھیں'])}${waBtn(about(...p.ask))}</div></div><div class="shot tilt">${img(p.shots[0][0], p.name[0] + ', ' + p.shots[0][1][0])}</div></article>`).join('')}</div></section>
+<section class="mist light"><div class="wrap">${head(['Learn at TechNode', 'ٹیکنوڈ پر سیکھیں'], ['Practical classes in our own lab, from the first day at a computer to professional work.', 'ہماری اپنی لیب میں عملی کلاسیں، کمپیوٹر کے پہلے دن سے لے کر پروفیشنل کام تک۔'])}
+<ul class="keys">${['dit', 'acit', 'office', 'graphic', 'video', 'web', 'fullstack', 'python', 'marketing', 'freelancing', 'accounting', 'english', 'kids'].map((id) => courses.find((c) => c.id === id)).map((c) => `<li><a href="courses.html#${c.id}"><span class="cap">${esc(c.key)}</span><span>${t(c.name)}</span></a></li>`).join('')}</ul>
+<div class="btns">${btn('courses.html', ['All courses and what is in them', 'تمام کورسز اور ان کے حصے'])}</div></div></section>
+<section class="band"><div class="wrap two"><div>${head(['Two minutes with TechNode', 'ٹیکنوڈ کے ساتھ دو منٹ'], ['The classroom, the subjects and the results, in Urdu.', 'کلاس روم، کورسز اور طلبہ کی کامیابی، اردو میں۔'])}<div class="btns">${btn('videos.html', ['All videos', 'تمام ویڈیوز'])}</div></div>${film('technode-promo')}</div></section>
+<section><div class="wrap">${head(['Already at work in these businesses', 'یہ کاروبار ہمارا سافٹ ویئر استعمال کر رہے ہیں'])}<ul class="logos">${work.map((w) => `<li>${img(w[3], w[2])}</li>`).join('')}</ul></div></section>
+<section class="me"><div class="wrap">${img('rauf', 'Abdul Rauf')}<div class="txt"><h2>${t(['One person to talk to', 'بات کریں براہِ راست'])}</h2><p class="lead">${t(['You explain the work to the same person who writes the program, installs it and trains your staff.', 'آپ کام اُسی کو سمجھاتے ہیں جو پروگرام لکھتا ہے، لگاتا ہے اور آپ کے عملے کو سکھاتا ہے۔'])}</p><div class="btns">${btn('about.html', ['About Abdul Rauf', 'عبدالرؤف کا تعارف'])}</div></div></div></section>
+<section><div class="wrap">${head(['What students say', 'طلبہ کیا کہتے ہیں'])}<div class="says">${reviews.map(([n, q]) => `<figure lang="en" dir="ltr"><blockquote>${esc(q)}</blockquote><figcaption>${n}</figcaption></figure>`).join('')}</div></div></section>
+${closing(['Tell me what you need', 'بتائیں آپ کو کیا چاہیے'], ['Software for your business, or a seat in the next class.', 'کاروبار کے لیے سافٹ ویئر، یا اگلی کلاس میں داخلہ۔'], hello)}`,
+});
+
+// ---- the three programs
+for (const p of products) {
+  const m = about(...p.ask);
+  page(p.file, {
+    title: `${p.name[0]} | TechNode, Abdul Rauf`, desc: p.line[0], theme: p.id, ask: m,
+    body: `<section class="hero"><div class="wrap"><div><h1>${t(p.name)}</h1><p class="lead">${t(p.line)}</p><div class="btns">${waBtn(m, ['Ask for a demo', 'ڈیمو کے لیے پوچھیں'])}${btn('#video', ['Watch the video', 'ویڈیو دیکھیں'])}</div></div>${stage(p.id, p.shots[0][0], p.name[0])}</div></section>
+<section><div class="wrap">${head(p.flowTitle, p.about)}${flow(p.flow)}</div></section>
+<section class="mist"><div class="wrap">${head(['The screens', 'سکرینیں'], ['Taken from the program itself, with practice data.', 'خود پروگرام سے لی گئیں، مشق کے ڈیٹا کے ساتھ۔'])}
+<div class="screens"><div class="names" role="tablist" aria-label="Screens">${p.shots.map(([f, n], i) => `<button type="button" role="tab" id="t-${f}" aria-controls="${f}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${t(n)}</button>`).join('')}</div>
+<div>${p.shots.map(([f, n, d], i) => `<div role="tabpanel" id="${f}" aria-labelledby="t-${f}"${i ? ' hidden' : ''}><div class="shot tilt">${img(f, `${p.name[0]}: ${n[0]}`)}</div><p>${t(d)}</p></div>`).join('')}</div></div></div></section>
+<section><div class="wrap">${head(['What it covers', 'اس میں کیا کیا ہے'])}<div class="feat">${p.features.map(([h, l]) => `<div><h3>${t(h)}</h3><ul>${l.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+<section class="mist" id="video"><div class="wrap">${head(['Watch it working', 'چلتا ہوا دیکھیں'])}${films(p.videos)}</div></section>
+${closing(['See it on your own work', 'اپنے کام پر چلتا دیکھیں'], ['Send a message, and I will show you the program with an example from your business.', 'ایک پیغام بھیجیں، میں آپ کے کاروبار کی مثال سے پروگرام دکھاؤں گا۔'], m)}`,
+  });
+}
+
+// ---- services
+page('services.html', { title: 'Services | Custom software, websites, design | TechNode', desc: 'Custom Windows software, websites, mobile apps, design, promo videos and support by Abdul Rauf, Tando Adam.', ask: software,
+  body: `<section class="hero flat"><div class="wrap"><div><h1>${t(['Made for the way you work', 'آپ کے کام کے مطابق'])}</h1><p class="lead">${t(['Software, websites, design and video, from one place in Tando Adam.', 'سافٹ ویئر، ویب سائٹ، ڈیزائن اور ویڈیو، ٹنڈو آدم میں ایک ہی جگہ سے۔'])}</p><div class="btns">${waBtn(software, ['Discuss your work', 'اپنا کام بتائیں'])}</div></div></div></section>
+<section><div class="wrap svc">${services.map(([h, d, tags, ask]) => `<article><h3>${t(h)}</h3><p>${t(d)}</p><ul class="tags">${tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(about(...ask), undefined, 'more')}</article>`).join('')}</div></section>
+<section class="band"><div class="wrap">${head(['How a job goes', 'کام کیسے ہوتا ہے'])}${flow(steps)}</div></section>
+<section class="mist"><div class="wrap">${head(['Other software already delivered', 'دوسرے تیار شدہ سافٹ ویئر'], ['Besides the hospital, catering and solar systems.', 'ہسپتال، پکوان اور سولر سسٹم کے علاوہ۔'])}<div class="work">${work.map(([h, d, c, l]) => `<article>${img(l, c)}<h3>${t(h)}</h3><p>${t(d)}</p><small>${c}</small></article>`).join('')}</div>
+<p style="margin-top:2rem">${t(['Also made: land and property registry in Sindhi for stamp vendors, and online stores with payment.', 'اس کے علاوہ: اسٹامپ وینڈر کے لیے سندھی میں زمین اور جائیداد کی رجسٹری، اور ادائیگی والے آن لائن اسٹور۔'])}</p></div></section>
+${closing(['Do you keep it in a register or in Excel?', 'کیا آپ کا حساب رجسٹر یا ایکسل میں ہے؟'], ['Send a picture of the page on WhatsApp. That is enough to start.', 'اُس صفحے کی تصویر واٹس ایپ پر بھیج دیں۔ شروع کرنے کے لیے اتنا کافی ہے۔'], software)}` });
+
+// ---- courses
+page('courses.html', { title: 'Computer courses in Tando Adam | TechNode Computer Education', desc: 'DIT, ACIT, CIT, MS Office, graphic designing, video editing, web development, Python, English language and more at TechNode, Tando Adam.', ask: admission,
+  body: `<section class="hero"><div class="wrap"><div><h1>${t(['Pick a key. Start learning.', 'اپنا کورس چنیں، آج ہی شروع کریں'])}</h1><p class="lead">${t([`${courses.length} courses, taught step by step with practical work. Press any course to ask about its fee and timing.`, `${courses.length} کورسز، عملی کام کے ساتھ۔ فیس اور وقت پوچھنے کے لیے کسی بھی کورس کو دبائیں۔`])}</p><div class="btns">${waBtn(admission, ['Ask about admission', 'داخلے کے لیے پوچھیں'])}</div></div>${stage('keys', 'class-1', 'Students in the TechNode lab')}</div></section>
+<section class="mist"><div class="wrap">${head(['All courses', 'تمام کورسز'])}
+<div class="filter" role="group" aria-label="Kind of course"><button type="button" data-kind="all" aria-pressed="true">${t(['All', 'سب'])}</button>${courseKinds.map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="false">${t(n)}</button>`).join('')}</div>
+<div class="courses">${courses.map((c) => `<article class="course" id="${c.id}" data-kind="${c.kind}"><div class="row"><span class="cap" aria-hidden="true">${esc(c.key)}</span>${c.time ? `<span class="time">${t(c.time)}</span>` : ''}</div><h3>${t(c.name)}</h3><ul class="tags">${c.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(courseMsg(c), ['Fee and timing on WhatsApp', 'فیس اور وقت واٹس ایپ پر'], 'more')}</article>`).join('')}</div></div></section>
+<section><div class="wrap">${head(['In the classroom', 'کلاس روم میں'])}<div class="room">${img('class-1', 'Students working at computers in the TechNode lab')}${img('class-2', 'A class watching a lesson on the screen')}${img('class-3', 'Girls’ class at work in the lab')}</div></div></section>
+<section class="mist"><div class="wrap">${head(['Free lessons', 'مفت اسباق'])}${films(['technode-promo', 'TT_m9yx7EwY', 'JcBhdT7lBGM', 'hrOXqdNy1FU'])}</div></section>
+${closing(['Not sure which course fits?', 'سمجھ نہیں آ رہا کون سا کورس لیں؟'], ['Tell me what you studied and what you want to do. I will suggest one.', 'بتائیں آپ نے کیا پڑھا ہے اور کیا کرنا چاہتے ہیں۔ مشورہ مل جائے گا۔'], admission)}` });
+
+// ---- videos
+const group = (g) => Object.keys(videos).filter((k) => videos[k].g === g);
+page('videos.html', { title: 'Videos | TechNode', desc: 'Introductions, software demos and free computer lessons in Urdu by Abdul Rauf.',
+  body: `<section class="hero flat"><div class="wrap"><div><h1>${t(['Watch before you ask', 'پوچھنے سے پہلے دیکھ لیں'])}</h1><p class="lead">${t(['Every video is in Urdu.', 'تمام ویڈیوز اردو میں ہیں۔'])}</p></div></div></section>
+<section><div class="wrap">${head(['Introductions', 'تعارف'])}${films(group('promo'))}</div></section>
+<section class="mist"><div class="wrap">${head(['Software demos', 'سافٹ ویئر ڈیمو'])}${films(group('demo'))}</div></section>
+<section><div class="wrap light">${head(['Lessons', 'اسباق'])}${films(group('lesson'))}<div class="btns"><a class="btn o" href="${esc(site.social[3][2])}" target="_blank" rel="noopener">${icon('youtube')}<span>${t(['Subscribe on YouTube', 'یوٹیوب پر سبسکرائب کریں'])}</span></a></div></div></section>
+${closing(['Seen something close to your work?', 'اپنے کام جیسی کوئی چیز نظر آئی؟'], null, hello)}` });
+
+// ---- about
+const cv = [
+  [['Teaching', 'تدریس'], ['25 years of teaching computer skills: DIT and CIT, office work, web and graphic designing, video editing, digital marketing and programming.', '25 سال سے کمپیوٹر کی تعلیم: ڈی آئی ٹی، سی آئی ٹی، آفس، ویب اور گرافک ڈیزائننگ، ویڈیو ایڈیٹنگ، ڈیجیٹل مارکیٹنگ اور پروگرامنگ۔']],
+  [['Software', 'سافٹ ویئر'], ['More than 10 years of desktop software with VB.NET: point of sale, pharmacy, flour mill, school, clinic, hospital, catering, solar, and land registry in Sindhi.', '10 سال سے زیادہ عرصے سے وی بی ڈاٹ نیٹ میں سافٹ ویئر: پی او ایس، فارمیسی، آٹا چکی، اسکول، کلینک، ہسپتال، پکوان، سولر، اور سندھی میں زمین کی رجسٹری۔']],
+  [['Languages', 'پروگرامنگ زبانیں'], ['VB.NET', 'VB6', 'C#', 'ASP.NET Core MVC', 'React', 'JavaScript', 'HTML', 'CSS', 'PHP', 'Python'], 1],
+  [['Data and tools', 'ڈیٹا اور ٹولز'], ['SQL Server', 'MySQL', 'MongoDB', 'Entity Framework', 'LINQ', 'DevExpress', 'Bootstrap', 'WordPress'], 1],
+  [['Design and video', 'ڈیزائن اور ویڈیو'], ['Photoshop', 'Illustrator', 'CorelDRAW', 'InPage', 'Canva', 'Premiere Pro', 'Camtasia', 'Filmora', 'Vyond'], 1],
+  [['Education', 'تعلیم'], ['MCS (Software Technology), Al-Khair University. M.A. Economics, B.Com and B.Sc., University of Sindh, Jamshoro.', 'ایم سی ایس (سافٹ ویئر ٹیکنالوجی)، الخیر یونیورسٹی۔ ایم اے اکنامکس، بی کام اور بی ایس سی، سندھ یونیورسٹی جامشورو۔']],
+  [['Certificates', 'سرٹیفکیٹ'], ['Microsoft Azure Developer. MCSE, hardware and networking. One-year computer diploma, Faith Computer Hyderabad.', 'مائیکروسافٹ ایژر ڈویلپر۔ ایم سی ایس ای، ہارڈویئر اور نیٹ ورکنگ۔ ایک سالہ کمپیوٹر ڈپلومہ، فیتھ کمپیوٹر حیدرآباد۔']],
+];
+page('about.html', { title: 'About Abdul Rauf | TechNode Computer Education', desc: 'Abdul Rauf, MCS: software developer and computer teacher in Tando Adam with 25 years of experience.',
+  body: `<section class="hero"><div class="wrap"><div><h1>${t(['Abdul Rauf, teacher and developer', 'عبدالرؤف، استاد اور ڈویلپر'])}</h1><p class="lead">${t(['I founded TechNode Computer Education & English Language Center in Tando Adam. In the day I write software for local businesses, and I teach the same skills to students.', 'میں نے ٹنڈو آدم میں ٹیکنوڈ کمپیوٹر ایجوکیشن اینڈ انگلش لینگویج سینٹر قائم کیا۔ مقامی کاروباروں کے لیے سافٹ ویئر لکھتا ہوں، اور وہی ہنر طلبہ کو سکھاتا ہوں۔'])}</p><div class="btns">${waBtn(hello, ['Message me', 'مجھے پیغام بھیجیں'])}</div></div>${img('rauf-photo', 'Abdul Rauf', 'class="photo" fetchpriority="high"')}</div></section>
+<section><div class="wrap">${head(['Experience and skills', 'تجربہ اور مہارت'])}<dl class="cv">${cv.map(([k, v, tags]) => `<dt>${t(k)}</dt><dd>${tags ? `<ul class="tags">${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${t(v)}</p>`}</dd>`).join('')}</dl></div></section>
+<section class="mist"><div class="wrap">${head(['The institute', 'ادارہ'], ['TechNode teaches computer skills, English and school subjects in one place. Its motto: Learn today, lead tomorrow.', 'ٹیکنوڈ میں کمپیوٹر، انگریزی اور اسکول کے مضامین ایک ہی جگہ پڑھائے جاتے ہیں۔ نعرہ: آج سیکھیں، کل رہنما بنیں۔'])}<div class="room">${img('class-2', 'A class watching a lesson on the screen')}${img('class-1', 'Students working at computers')}${img('class-3', 'Girls’ class at work in the lab')}</div><div class="btns light">${btn('courses.html', ['See the courses', 'کورسز دیکھیں'])}</div></div></section>
+${closing(['Work with me, or learn from me', 'مجھ سے کام کروائیں، یا سیکھیں'], null, hello)}` });
+
+// ---- contact
+const opt = (p) => `<option data-ur="${esc(p[1])}">${esc(p[0])}</option>`;
+page('contact.html', { title: 'Contact | TechNode, Tando Adam', desc: `WhatsApp ${site.phone}. ${site.address[0]}.`,
+  body: `<section class="hero"><div class="wrap" style="align-items:start"><div><h1>${t(['Message me on WhatsApp', 'واٹس ایپ پر پیغام بھیجیں'])}</h1><p class="lead">${t(['Fill this in and WhatsApp opens with your message written. You press send.', 'یہ خانے بھریں، واٹس ایپ آپ کے لکھے پیغام کے ساتھ کھلے گا۔ بس سینڈ دبائیں۔'])}</p>
+<ul class="ways" style="margin-top:2rem"><li><a ${href(hello)}>${wa}<span class="num">${site.phone}</span></a></li><li><a href="tel:+${site.whatsapp}">${icon('telephone-fill')}<span>${t(['Call', 'کال کریں'])}</span></a></li><li><a href="${esc(site.map)}" target="_blank" rel="noopener">${icon('geo-alt-fill')}<span>${t(site.address)}</span></a></li>${site.social.map(([i, n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${icon(i)}<span>${n}</span></a></li>`).join('')}</ul></div>
+<form id="ask" data-to="${site.whatsapp}"><label><span>${t(['Your name', 'آپ کا نام'])}</span><input name="name" autocomplete="name"></label>
+<label><span>${t(['What do you need?', 'آپ کو کیا چاہیے؟'])}</span><select name="what">${[...products.map((p) => p.name), ['Other software for my business', 'کاروبار کے لیے دوسرا سافٹ ویئر'], ['A website or app', 'ویب سائٹ یا ایپ'], ['Design or video', 'ڈیزائن یا ویڈیو'], ...courses.map((c) => [`Course: ${c.name[0]}`, `کورس: ${c.name[1]}`])].map(opt).join('')}</select></label>
+<label><span>${t(['Anything else', 'کوئی اور بات'])}</span><textarea name="more" rows="4"></textarea></label>
+<button class="btn y" type="submit">${wa}<span>${t(['Open WhatsApp', 'واٹس ایپ کھولیں'])}</span></button></form></div></section>` });
+
+// ---- wa.html: the address to share; it goes straight to the chat
+const shared = { ...Object.fromEntries(courses.map((c) => [`c=${c.id}`, courseMsg(c)])), ...Object.fromEntries(products.map((p) => [`p=${p.id}`, about(...p.ask)])) };
+page('wa.html', { title: 'WhatsApp TechNode, Abdul Rauf', desc: 'Software for your business and computer courses in Tando Adam. Tap to chat.',
+  head: `<noscript><meta http-equiv="refresh" content="0;url=${esc(link(hello[0]))}"></noscript>`,
+  bare: `<main class="go">${img('seal', '', '')}<h1>${t(['Opening WhatsApp', 'واٹس ایپ کھل رہا ہے'])}</h1><p>${t(['If nothing happens, press the button.', 'اگر نہ کھلے تو بٹن دبائیں۔'])}</p>${waBtn(hello, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}<a href="index.html">${t(['Look at the website instead', 'ویب سائٹ دیکھیں'])}</a></main>
+<script>(function(m,q,k,u){q=new URLSearchParams(location.search);k=q.get('c')?'c='+q.get('c'):'p='+q.get('p');u=document.documentElement.lang==='ur'?1:0;var t=Object.hasOwn(m,k)?m[k]:m.hi;var a=document.querySelector('.btn');a.href='https://wa.me/${site.whatsapp}?text='+encodeURIComponent(t[0]);a.dataset.waUr='https://wa.me/${site.whatsapp}?text='+encodeURIComponent(t[1]);if(!q.has('stay'))location.replace(u?a.dataset.waUr:a.href)})(${JSON.stringify({ hi: hello, ...shared }).replace(/</g, '\\u003c')})</script>` });
+page('404.html', { title: 'Page not found | TechNode', desc: 'This page does not exist.', bare: `<main class="go">${img('seal', '', '')}<h1>${t(['This page does not exist', 'یہ صفحہ موجود نہیں'])}</h1><a class="btn y" href="index.html">${t(['Go to the home page', 'ہوم پیج پر جائیں'])}</a></main>` });
+
+// ---- files
+for (const d of ['js', 'css', 'fonts']) mkdirSync(`docs/${d}`, { recursive: true });
+const F = 'node_modules/@fontsource-variable/';
+copyFileSync(F + 'archivo/files/archivo-latin-wdth-normal.woff2', 'docs/fonts/archivo.woff2');
+copyFileSync(F + 'noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-wght-normal.woff2', 'docs/fonts/nastaliq.woff2');
+await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format: 'esm', target: 'es2022', outfile: 'docs/js/scene.js', legalComments: 'none' });
+writeFileSync('docs/js/app.js', (await transform(readFileSync('src/app.js', 'utf8'), { minify: true, target: 'es2022' })).code);
+writeFileSync('docs/css/style.css', (await transform(readFileSync('src/style.css', 'utf8'), { loader: 'css', minify: true })).code);
+writeFileSync('docs/.nojekyll', '');
+writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc></url>`).join('')}</urlset>\n`);
+console.log(`built ${pages.length + 2} pages, ${courses.length} courses`);

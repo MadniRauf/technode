@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madnirauf.github.io/technode/sitemap.xml
