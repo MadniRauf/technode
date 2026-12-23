@@ -25,7 +25,7 @@ const waBtn = (m, label = ['Ask on WhatsApp', 'واٹس ایپ پر پوچھیں
 const btn = (to, label) => `<a class="btn o" href="${to}">${t(label)}</a>`;
 
 const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
-const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}})(document.documentElement)`;
+const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}if(/netlify\\.app$/.test(location.hostname))d.classList.add('badge')})(document.documentElement)`;
 
 function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '' }) {
   const full = `<!doctype html>
