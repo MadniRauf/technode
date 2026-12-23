@@ -35,7 +35,7 @@ function page(file, { title, desc, theme = '', body, ask = hello, bare = '', hea
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${site.url}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${site.url}${file === 'index.html' ? '' : file}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+${bare ? '' : `<link rel="canonical" href="${site.url}${file === 'index.html' ? '' : file}">`}<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>${early}</script><link rel="stylesheet" href="css/style.css">${head}
 </head>
@@ -58,7 +58,8 @@ ${bare || `<a class="skip" href="#main">${t(['Skip to the content', 'سیدھا 
 </div></footer>
 <a class="wa" ${href(ask)} aria-label="WhatsApp ${site.phone}">${wa}</a>`}
 <script type="module" src="js/app.js"></script>
-${site.counter ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.counter}"}'></script>\n` : ''}</body>
+<script>(function(t,s){if(!t)return;s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',JSON.stringify({token:t}));document.body.append(s)})(${JSON.stringify(site.counters)}[location.hostname])</script>
+</body>
 </html>
 `;
   writeFileSync(`docs/${file}`, full);
