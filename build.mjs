@@ -58,7 +58,7 @@ ${bare || `<a class="skip" href="#main">${t(['Skip to the content', 'سیدھا 
 </div></footer>
 <a class="wa" ${href(ask)} aria-label="WhatsApp ${site.phone}">${wa}</a>`}
 <script type="module" src="js/app.js"></script>
-</body>
+${site.counter ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.counter}"}'></script>\n` : ''}</body>
 </html>
 `;
   writeFileSync(`docs/${file}`, full);

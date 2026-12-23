@@ -3,6 +3,7 @@
 
 export const site = {
   url: 'https://madnirauf.github.io/technode/',      // where the site lives; used for link previews
+  counter: 'fe5df0c928544d5aa6d66d9a8b6ec57a', // Cloudflare Web Analytics site tag (public by design); empty = no counter
   whatsapp: '923003350311',
   phone: '0300-3350311',
   address: ['Shah Faisal Street, near Memon Hospital, Tando Adam, Sindh', 'شاہ فیصل اسٹریٹ، نزد میمن ہسپتال، نزد فیصل مسجد، ٹنڈو آدم، سندھ'],
