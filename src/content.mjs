@@ -200,6 +200,7 @@ export const reviews = [
 export const videos = {
   'technode-lab': { t: ['Inside the TechNode lab', 'ٹیکنوڈ کی لیب میں ایک نظر'], d: '0:45', g: 'promo' },
   'technode-promo': { t: ['TechNode Computer Education', 'ٹیکنوڈ کمپیوٹر ایجوکیشن'], d: '2:18', g: 'promo' },
+  'software-promo': { t: ['Software for your business', 'آپ کے کاروبار کا سافٹ ویئر'], d: '0:43', g: 'promo' },
   'hms-intro': { t: ['Hospital system: introduction', 'ہسپتال سسٹم: تعارف'], d: '2:01', g: 'promo' },
   'pakwan-tutorial': { t: ['Pakwan software: full lesson', 'پکوان سافٹ ویئر: مکمل سبق'], d: '11:33', g: 'promo' },
   'solar-intro': { t: ['Solar system: introduction', 'سولر سسٹم: تعارف'], d: '0:59', g: 'promo' },
