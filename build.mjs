@@ -27,15 +27,17 @@ const btn = (to, label) => `<a class="btn o" href="${to}">${t(label)}</a>`;
 const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
 const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}if(/netlify\\.app$/.test(location.hostname))d.classList.add('badge')})(document.documentElement)`;
 
-function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '' }) {
+function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '', card = '', ur }) {
+  // a page with its own card is shared in Urdu: Facebook shows this picture, and a tap on it opens the page
+  const at = site.url + (file === 'index.html' ? '' : file), [st, sd] = ur || [title, desc];
   const full = `<!doctype html>
 <html lang="en" dir="ltr"${theme && ` data-theme="${theme}"`}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${site.url}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${site.url}${file === 'index.html' ? '' : file}"><meta name="twitter:card" content="summary_large_image">
-${bare ? '' : `<link rel="canonical" href="${site.url}${file === 'index.html' ? '' : file}">`}<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(st)}"><meta property="og:description" content="${esc(sd)}">
+<meta property="og:image" content="${site.url}img/${card ? `share/${card}` : 'share'}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${at}${card ? '?lang=ur' : ''}"><meta name="twitter:card" content="summary_large_image">
+${bare ? '' : `<link rel="canonical" href="${at}">`}<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>${early}</script><link rel="stylesheet" href="css/style.css">${head}
 </head>
@@ -88,7 +90,7 @@ ${stage('core', 'hms-dashboard', 'Dashboard of the hospital management system')}
 <section id="software"><div class="wrap">${head(['Three programs, each built for one trade', 'تین پروگرام، ہر ایک اپنے کام کے لیے'], ['Real screens, filled with practice data.', 'اصل سکرینیں، مشق کے ڈیٹا کے ساتھ۔'])}
 ${products.map((p) => `<article class="prod" data-theme="${p.id}"><div><h3>${t(p.name)}</h3><p>${t(p.line)}</p><div class="btns">${btn(p.file, ['Look inside', 'اندر سے دیکھیں'])}${waBtn(about(...p.ask))}</div></div><div class="shot tilt">${img(p.shots[0][0], p.name[0] + ', ' + p.shots[0][1][0])}</div></article>`).join('')}</div></section>
 <section class="mist light"><div class="wrap">${head(['Learn at TechNode', 'ٹیکنوڈ پر سیکھیں'], ['Practical classes in our own lab, from the first day at a computer to professional work.', 'ہماری اپنی لیب میں عملی کلاسیں، کمپیوٹر کے پہلے دن سے لے کر پروفیشنل کام تک۔'])}
-<ul class="keys">${['dit', 'acit', 'office', 'graphic', 'video', 'web', 'fullstack', 'python', 'marketing', 'freelancing', 'accounting', 'english', 'kids'].map((id) => courses.find((c) => c.id === id)).map((c) => `<li><a href="courses.html#${c.id}"><span class="cap">${esc(c.key)}</span><span>${t(c.name)}</span></a></li>`).join('')}</ul>
+<ul class="keys">${['dit', 'acit', 'office', 'graphic', 'video', 'web', 'fullstack', 'python', 'marketing', 'freelancing', 'accounting', 'english', 'kids'].map((id) => courses.find((c) => c.id === id)).map((c) => `<li><a href="course-${c.id}.html"><span class="cap">${esc(c.key)}</span><span>${t(c.name)}</span></a></li>`).join('')}</ul>
 <div class="btns">${btn('courses.html', ['All courses and what is in them', 'تمام کورسز اور ان کے حصے'])}</div></div></section>
 <section class="band"><div class="wrap two"><div>${head(['Two minutes with TechNode', 'ٹیکنوڈ کے ساتھ دو منٹ'], ['The classroom, the subjects and the results, in Urdu.', 'کلاس روم، کورسز اور طلبہ کی کامیابی، اردو میں۔'])}<div class="btns">${btn('videos.html', ['All videos', 'تمام ویڈیوز'])}</div></div>${film('technode-promo')}</div></section>
 <section><div class="wrap">${head(['Already at work in these businesses', 'یہ کاروبار ہمارا سافٹ ویئر استعمال کر رہے ہیں'])}<ul class="logos">${work.map((w) => `<li>${img(w[3], w[2])}</li>`).join('')}</ul></div></section>
@@ -101,7 +103,7 @@ ${closing(['Tell me what you need', 'بتائیں آپ کو کیا چاہیے'],
 for (const p of products) {
   const m = about(...p.ask);
   page(p.file, {
-    title: `${p.name[0]} | TechNode, Abdul Rauf`, desc: p.line[0], theme: p.id, ask: m,
+    title: `${p.name[0]} | TechNode, Abdul Rauf`, desc: p.line[0], theme: p.id, ask: m, card: p.id, ur: [`${p.name[1]} | ٹیکنوڈ`, p.line[1]],
     body: `<section class="hero"><div class="wrap"><div><h1>${t(p.name)}</h1><p class="lead">${t(p.line)}</p><div class="btns">${waBtn(m, ['Ask for a demo', 'ڈیمو کے لیے پوچھیں'])}${btn('#video', ['Watch the video', 'ویڈیو دیکھیں'])}</div></div>${stage(p.id, p.shots[0][0], p.name[0])}</div></section>
 <section><div class="wrap">${head(p.flowTitle, p.about)}${flow(p.flow)}</div></section>
 <section class="mist"><div class="wrap">${head(['The screens', 'سکرینیں'], ['Taken from the program itself, with practice data.', 'خود پروگرام سے لی گئیں، مشق کے ڈیٹا کے ساتھ۔'])}
@@ -123,14 +125,26 @@ page('services.html', { title: 'Services | Custom software, websites, design | T
 ${closing(['Do you keep it in a register or in Excel?', 'کیا آپ کا حساب رجسٹر یا ایکسل میں ہے؟'], ['Send a picture of the page on WhatsApp. That is enough to start.', 'اُس صفحے کی تصویر واٹس ایپ پر بھیج دیں۔ شروع کرنے کے لیے اتنا کافی ہے۔'], software)}` });
 
 // ---- courses
-page('courses.html', { title: 'Computer courses in Tando Adam | TechNode Computer Education', desc: 'DIT, ACIT, CIT, MS Office, graphic designing, video editing, web development, Python, English language and more at TechNode, Tando Adam.', ask: admission,
+page('courses.html', { title: 'Computer courses in Tando Adam | TechNode Computer Education', desc: 'DIT, ACIT, CIT, MS Office, graphic designing, video editing, web development, Python, English language and more at TechNode, Tando Adam.', ask: admission, card: 'courses', ur: ['کمپیوٹر اور انگلش کورسز | ٹیکنوڈ، ٹنڈو آدم', `${courses.length} کورسز، عملی کام کے ساتھ۔ داخلے جاری ہیں۔`],
   body: `<section class="hero"><div class="wrap"><div><h1>${t(['Pick a key. Start learning.', 'اپنا کورس چنیں، آج ہی شروع کریں'])}</h1><p class="lead">${t([`${courses.length} courses, taught step by step with practical work. Press any course to ask about its fee and timing.`, `${courses.length} کورسز، عملی کام کے ساتھ۔ فیس اور وقت پوچھنے کے لیے کسی بھی کورس کو دبائیں۔`])}</p><div class="btns">${waBtn(admission, ['Ask about admission', 'داخلے کے لیے پوچھیں'])}</div></div>${stage('keys', 'class-1', 'Students in the TechNode lab')}</div></section>
 <section class="mist"><div class="wrap">${head(['All courses', 'تمام کورسز'])}
 <div class="filter" role="group" aria-label="Kind of course"><button type="button" data-kind="all" aria-pressed="true">${t(['All', 'سب'])}</button>${courseKinds.map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="false">${t(n)}</button>`).join('')}</div>
-<div class="courses">${courses.map((c) => `<article class="course" id="${c.id}" data-kind="${c.kind}"><div class="row"><span class="cap" aria-hidden="true">${esc(c.key)}</span>${c.time ? `<span class="time">${t(c.time)}</span>` : ''}</div><h3>${t(c.name)}</h3><ul class="tags">${c.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(courseMsg(c), ['Fee and timing on WhatsApp', 'فیس اور وقت واٹس ایپ پر'], 'more')}</article>`).join('')}</div></div></section>
-<section><div class="wrap">${head(['In the classroom', 'کلاس روم میں'])}<div class="room">${img('class-1', 'Students working at computers in the TechNode lab')}${img('class-2', 'A class watching a lesson on the screen')}${img('class-3', 'Girls’ class at work in the lab')}</div></div></section>
-<section class="mist"><div class="wrap">${head(['Free lessons', 'مفت اسباق'])}${films(['technode-promo', 'TT_m9yx7EwY', 'JcBhdT7lBGM', 'hrOXqdNy1FU'])}</div></section>
+<div class="courses">${courses.map((c) => `<article class="course" id="${c.id}" data-kind="${c.kind}"><div class="row"><span class="cap" aria-hidden="true">${esc(c.key)}</span>${c.time ? `<span class="time">${t(c.time)}</span>` : ''}</div><h3><a href="course-${c.id}.html">${t(c.name)}</a></h3><ul class="tags">${c.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(courseMsg(c), ['Fee and timing on WhatsApp', 'فیس اور وقت واٹس ایپ پر'], 'more')}</article>`).join('')}</div></div></section>
+<section><div class="wrap">${head(['In the classroom', 'کلاس روم میں'])}<div class="room">${img('class-1', 'Students working at computers in the TechNode lab')}${img('class-2', 'A class watching a lesson on the screen')}${img('class-3', 'Girls’ class at work in the lab')}${img('class-4', 'Students working side by side')}${img('class-5', 'Students taking notes in class')}${img('class-6', 'Evening class at the computers')}</div></div></section>
+<section class="mist"><div class="wrap">${head(['Free lessons', 'مفت اسباق'])}${films(['technode-lab', 'technode-promo', 'TT_m9yx7EwY', 'JcBhdT7lBGM', 'hrOXqdNy1FU'])}</div></section>
 ${closing(['Not sure which course fits?', 'سمجھ نہیں آ رہا کون سا کورس لیں؟'], ['Tell me what you studied and what you want to do. I will suggest one.', 'بتائیں آپ نے کیا پڑھا ہے اور کیا کرنا چاہتے ہیں۔ مشورہ مل جائے گا۔'], admission)}` });
+
+// ---- one page for each course, so a post about it opens on it
+const lab = { base: ['class-7', 'class-2'], design: ['class-1', 'class-6'], web: ['class-2', 'class-4'], money: ['class-6', 'class-7'], lang: ['class-5', 'class-3'] };
+for (const c of courses) {
+  const m = courseMsg(c), near = courses.filter((o) => o.kind === c.kind && o !== c);
+  page(`course-${c.id}.html`, { title: `${c.name[0]} | TechNode, Tando Adam`, desc: `${c.name[0]}${c.time ? ` (${c.time[0]})` : ''} at TechNode, Tando Adam: ${c.parts.join(', ')}.`, ask: m, card: `course-${c.id}`,
+    ur: [`${c.name[1]} | ٹیکنوڈ، ٹنڈو آدم`, `${c.time ? `${c.time[1]}۔ ` : ''}عملی کام کے ساتھ۔ فیس اور وقت کے لیے یہاں دبائیں۔`],
+    body: `<section class="hero flat"><div class="wrap two"><div><span class="cap big" aria-hidden="true">${esc(c.key)}</span><h1>${t(c.name)}</h1>${c.time ? `<p class="lead">${t(c.time)}</p>` : ''}<div class="btns">${waBtn(m, ['Fee and timing on WhatsApp', 'فیس اور وقت واٹس ایپ پر'])}${btn('courses.html', ['All courses', 'تمام کورسز'])}</div></div>${img(lab[c.kind][0], 'Students at work in the TechNode lab', 'class="pic" fetchpriority="high"')}</div></section>
+<section><div class="wrap two"><div>${head(['What is in it', 'اس میں کیا سکھایا جاتا ہے'], ['Taught step by step, with practical work on the computer.', 'قدم بہ قدم، کمپیوٹر پر عملی کام کے ساتھ۔'])}<ul class="learn">${c.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>${img(lab[c.kind][1], 'A TechNode class', 'class="pic" loading="lazy"')}</div></section>
+<section class="mist"><div class="wrap">${head(['Similar courses', 'ملتے جلتے کورسز'])}<ul class="keys">${near.map((o) => `<li><a href="course-${o.id}.html"><span class="cap">${esc(o.key)}</span><span>${t(o.name)}</span></a></li>`).join('')}</ul></div></section>
+${closing(['Ask before you decide', 'فیصلے سے پہلے پوچھ لیں'], ['Fee, timing and the next batch, answered on WhatsApp.', 'فیس، وقت اور اگلی کلاس، سب واٹس ایپ پر پوچھیں۔'], m)}` });
+}
 
 // ---- videos
 const group = (g) => Object.keys(videos).filter((k) => videos[k].g === g);
@@ -185,5 +199,5 @@ writeFileSync('docs/js/app.js', (await transform(readFileSync('src/app.js', 'utf
 writeFileSync('docs/css/style.css', (await transform(readFileSync('src/style.css', 'utf8'), { loader: 'css', minify: true })).code);
 writeFileSync('docs/.nojekyll', '');
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
-writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc></url>`).join('')}</urlset>\n`);
-console.log(`built ${pages.length + 2} pages, ${courses.length} courses`);
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc></url>`).join('')}</urlset>\n`);
+console.log(`built ${pages.length + 2 + courses.length} pages, ${courses.length} courses`);

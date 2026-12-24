@@ -173,3 +173,10 @@ form { display: grid; gap: 1.2rem; background: #fff; border-radius: 18px; paddin
 }
 @media (max-width: 34rem) { .work { grid-template-columns: 1fr; } .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .btns .btn { width: 100%; } .brand span { font-size: 1.1rem; } .top .wrap { gap: .6rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* a page for one course */
+.pic { width: 100%; border-radius: 16px; border-bottom: 8px solid var(--yellow); } .cap.big { display: inline-grid; font-size: 1.6rem; height: 3.6rem; padding-inline: 1rem; margin-bottom: 1.2rem; background: var(--yellow); color: var(--ink); }
+.learn { list-style: none; padding: 0; direction: ltr; text-align: start; } .learn li { padding-block: .7rem; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 1.1rem; }
+.hero.flat .wrap.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.course h3 a { position: relative; z-index: 1; text-decoration: none; } .course h3 a:hover { text-decoration: underline; }
+.room img:nth-child(6) { grid-column: auto; } @media (max-width: 56rem) { .room img:nth-child(6) { grid-column: 1 / -1; } }
