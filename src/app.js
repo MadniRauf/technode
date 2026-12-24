@@ -46,7 +46,7 @@ $('.filter button').forEach((b) => b.addEventListener('click', () => {
 
 // the contact form writes a WhatsApp message; nothing is stored or sent anywhere else
 document.querySelector('#ask')?.addEventListener('submit', (e) => {
-  e.preventDefault(); const f = new FormData(e.target), ur = root.lang === 'ur', n = f.get('name').trim(), what = e.target.what.selectedOptions[0].textContent, more = f.get('more').trim();
+  e.preventDefault(); const f = new FormData(e.target), ur = root.lang === 'ur', n = f.get('name').trim(), what = e.target.what.selectedOptions[0].textContent, ticks = $('[name=part]:checked', e.target).map((i) => ur ? i.dataset.ur : i.value).join(ur ? '، ' : ', '), more = [ticks, f.get('more').trim()].filter(Boolean).join('\n');
   const text = ur ? `السلام علیکم${n ? `، میرا نام ${n} ہے` : ''}۔\nمجھے معلومات چاہیے: ${what}${more ? `\n${more}` : ''}` : `Assalam o Alaikum${n ? `, my name is ${n}` : ''}.\nI want to ask about: ${what}${more ? `\n${more}` : ''}`;
   location.href = `https://wa.me/${e.target.dataset.to}?text=${encodeURIComponent(text)}`;
 });

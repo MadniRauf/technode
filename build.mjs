@@ -1,7 +1,7 @@
 // Writes the finished site into docs/. Run: npm run build
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { build, transform } from 'esbuild';
-import { site, products, courses, courseKinds, services, steps, work, reviews, videos } from './src/content.mjs';
+import { site, products, courses, courseKinds, services, steps, work, parts, answers, reviews, videos } from './src/content.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const t = (p) => Array.isArray(p) ? `<span class="en">${esc(p[0])}</span><span class="ur" lang="ur">${esc(p[1]).replace(/\d{4}-\d{7}/, '<span class="num">$&</span>')}</span>` : esc(p);
@@ -24,7 +24,7 @@ const href = (m) => `href="${esc(link(m[0]))}" data-wa-ur="${esc(link(m[1]))}" t
 const waBtn = (m, label = ['Ask on WhatsApp', 'واٹس ایپ پر پوچھیں'], cls = 'btn y') => `<a class="${cls}" ${href(m)}>${wa}<span>${t(label)}</span></a>`;
 const btn = (to, label) => `<a class="btn o" href="${to}">${t(label)}</a>`;
 
-const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
+const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['software.html', ['Your business', 'آپ کا کاروبار']], ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
 const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}if(/netlify\\.app$/.test(location.hostname))d.classList.add('badge')})(document.documentElement)`;
 
 function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '', card = '', ur }) {
@@ -55,8 +55,8 @@ ${bare || `<a class="skip" href="#main">${t(['Skip to the content', 'سیدھا 
 <p>${t(['Software by Abdul Rauf (MCS), and computer courses at TechNode Computer Education & English Language Center.', 'عبدالرؤف (ایم سی ایس) کے سافٹ ویئر، اور ٹیکنوڈ کمپیوٹر ایجوکیشن اینڈ انگلش لینگویج سینٹر کے کورسز۔'])}</p>
 <p>${t(site.address)}</p>
 <div class="icons"><a ${href(ask)} aria-label="WhatsApp">${wa}</a>${site.social.map(([i, n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div></div>
-<div><h2>${t(['Software', 'سافٹ ویئر'])}</h2><ul>${products.map((p) => `<li><a href="${p.file}">${t(p.name)}</a></li>`).join('')}<li><a href="services.html">${t(['All services', 'تمام خدمات'])}</a></li></ul></div>
-<div><h2>${t(['TechNode', 'ٹیکنوڈ'])}</h2><ul>${pages.slice(5).map(([f, n]) => `<li><a href="${f}">${t(n)}</a></li>`).join('')}<li><a class="num" href="tel:+${site.whatsapp}">${site.phone}</a></li></ul></div>
+<div><h2>${t(['Software', 'سافٹ ویئر'])}</h2><ul>${products.map((p) => `<li><a href="${p.file}">${t(p.name)}</a></li>`).join('')}<li><a href="software.html">${t(['Software for your business', 'آپ کے کاروبار کا سافٹ ویئر'])}</a></li><li><a href="services.html">${t(['All services', 'تمام خدمات'])}</a></li></ul></div>
+<div><h2>${t(['TechNode', 'ٹیکنوڈ'])}</h2><ul>${pages.slice(6).map(([f, n]) => `<li><a href="${f}">${t(n)}</a></li>`).join('')}<li><a class="num" href="tel:+${site.whatsapp}">${site.phone}</a></li></ul></div>
 </div></footer>
 <a class="wa" ${href(ask)} aria-label="WhatsApp ${site.phone}">${wa}</a>`}
 <script type="module" src="js/app.js"></script>
@@ -88,7 +88,8 @@ page('index.html', {
 <div class="btns">${waBtn(hello, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${btn('#software', ['See the software', 'سافٹ ویئر دیکھیں'])}</div></div>
 ${stage('core', 'hms-dashboard', 'Dashboard of the hospital management system')}</div></section>
 <section id="software"><div class="wrap">${head(['Three programs, each built for one trade', 'تین پروگرام، ہر ایک اپنے کام کے لیے'], ['Real screens, filled with practice data.', 'اصل سکرینیں، مشق کے ڈیٹا کے ساتھ۔'])}
-${products.map((p) => `<article class="prod" data-theme="${p.id}"><div><h3>${t(p.name)}</h3><p>${t(p.line)}</p><div class="btns">${btn(p.file, ['Look inside', 'اندر سے دیکھیں'])}${waBtn(about(...p.ask))}</div></div><div class="shot tilt">${img(p.shots[0][0], p.name[0] + ', ' + p.shots[0][1][0])}</div></article>`).join('')}</div></section>
+${products.map((p) => `<article class="prod" data-theme="${p.id}"><div><h3>${t(p.name)}</h3><p>${t(p.line)}</p><div class="btns">${btn(p.file, ['Look inside', 'اندر سے دیکھیں'])}${waBtn(about(...p.ask))}</div></div><div class="shot tilt">${img(p.shots[0][0], p.name[0] + ', ' + p.shots[0][1][0])}</div></article>`).join('')}
+<div class="light"><div class="btns">${btn('software.html', ['Another trade? See software made for yours', 'آپ کا کام الگ ہے؟ اپنے کاروبار کا سافٹ ویئر دیکھیں'])}</div></div></div></section>
 <section class="mist light"><div class="wrap">${head(['Learn at TechNode', 'ٹیکنوڈ پر سیکھیں'], ['Practical classes in our own lab, from the first day at a computer to professional work.', 'ہماری اپنی لیب میں عملی کلاسیں، کمپیوٹر کے پہلے دن سے لے کر پروفیشنل کام تک۔'])}
 <ul class="keys">${['dit', 'acit', 'office', 'graphic', 'video', 'web', 'fullstack', 'python', 'marketing', 'freelancing', 'accounting', 'english', 'kids'].map((id) => courses.find((c) => c.id === id)).map((c) => `<li><a href="course-${c.id}.html"><span class="cap">${esc(c.key)}</span><span>${t(c.name)}</span></a></li>`).join('')}</ul>
 <div class="btns">${btn('courses.html', ['All courses and what is in them', 'تمام کورسز اور ان کے حصے'])}</div></div></section>
@@ -114,6 +115,22 @@ for (const p of products) {
 ${closing(['See it on your own work', 'اپنے کام پر چلتا دیکھیں'], ['Send a message, and I will show you the program with an example from your business.', 'ایک پیغام بھیجیں، میں آپ کے کاروبار کی مثال سے پروگرام دکھاؤں گا۔'], m)}`,
   });
 }
+
+// ---- software.html: the page an advertisement opens
+const trades = [...products.map((p) => [p.short, p.file]), ...work.map((w) => [w[0]])];
+page('software.html', { title: 'Software made for your business | TechNode, Abdul Rauf', desc: 'Bills, stock, credit, salaries and profit in one program, made around the way you already work. WhatsApp 0300-3350311.', ask: software, card: 'software', ur: ['آپ کے کاروبار کا اپنا سافٹ ویئر | ٹیکنوڈ', 'بل، اسٹاک، ادھار، تنخواہیں اور منافع، سب ایک ہی پروگرام میں۔'],
+  body: `<section class="hero"><div class="wrap"><div><h1><span class="en">Close the register. <em>See the whole business on one screen.</em></span><span class="ur" lang="ur">رجسٹر بند کریں۔ <em>پورا کاروبار ایک سکرین پر دیکھیں۔</em></span></h1><p class="lead">${t(['Bills, stock, credit, salaries and profit in one program, made around the way you already work.', 'بل، اسٹاک، ادھار، تنخواہیں اور منافع، سب ایک پروگرام میں، آپ کے اپنے طریقے کے مطابق۔'])}</p><div class="btns">${waBtn(software, ['Ask for a demo', 'ڈیمو کے لیے پوچھیں'])}${btn('#tell', ['Tell me your work', 'اپنا کام بتائیں'])}</div></div>${stage('core', 'solar-deal', 'A sales screen from software made by TechNode')}</div></section>
+<section class="mist"><div class="wrap">${head(['Take the parts you need', 'جو حصہ چاہیے، وہی لیں'], ['Real screens from programs already made, filled with practice data.', 'پہلے سے بنے ہوئے پروگراموں کی اصل سکرینیں، مشق کے ڈیٹا کے ساتھ۔'])}<div class="parts">${parts.map(([f, h, d]) => `<article>${img(f, h[0])}<h3>${t(h)}</h3><p>${t(d)}</p></article>`).join('')}</div></div></section>
+<section><div class="wrap two"><div>${head(['Made for work like yours', 'آپ جیسے کاروبار کے لیے'], ['These have already been made. If your trade is not here, tell me how it runs.', 'یہ سب بن چکے ہیں۔ آپ کا کام اس فہرست میں نہیں تو بتائیں وہ کیسے چلتا ہے۔'])}</div><ul class="trades">${trades.map(([n, f]) => `<li>${f ? `<a href="${f}">${t(n)}</a>` : t(n)}</li>`).join('')}</ul></div></section>
+<section class="band"><div class="wrap">${head(['How a job goes', 'کام کیسے ہوتا ہے'])}${flow(steps)}</div></section>
+<section><div class="wrap">${head(['Already at work in these businesses', 'یہ کاروبار ہمارا سافٹ ویئر استعمال کر رہے ہیں'])}<ul class="logos">${work.map((w) => `<li>${img(w[3], w[2])}</li>`).join('')}</ul></div></section>
+<section class="mist"><div class="wrap two" style="align-items:start">${head(['Before you ask', 'لوگ اکثر یہ پوچھتے ہیں'])}<div class="faq">${answers.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join('')}</div></div></section>
+<section class="band" id="tell"><div class="wrap two" style="align-items:start"><div>${head(['Tell me how your work runs', 'بتائیں آپ کا کام کیسے چلتا ہے'], ['WhatsApp opens with your message written. You press send.', 'واٹس ایپ آپ کے لکھے پیغام کے ساتھ کھلے گا۔ بس سینڈ دبائیں۔'])}<div class="btns">${waBtn(software, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}</div></div>
+<form id="ask" data-to="${site.whatsapp}"><label><span>${t(['Your name', 'آپ کا نام'])}</span><input name="name" autocomplete="name"></label>
+<label><span>${t(['Your business', 'آپ کا کاروبار'])}</span><select name="what">${[['Software for a shop', 'دکان کا سافٹ ویئر'], ['Software for wholesale or distribution', 'ہول سیل یا ڈسٹری بیوشن کا سافٹ ویئر'], ['Software for a factory or mill', 'فیکٹری یا مل کا سافٹ ویئر'], ['Software for a hospital or clinic', 'ہسپتال یا کلینک کا سافٹ ویئر'], ['Software for a school', 'اسکول کا سافٹ ویئر'], ['Software for catering', 'پکوان سینٹر کا سافٹ ویئر'], ['Software for a solar business', 'سولر کے کام کا سافٹ ویئر'], ['Software for another business', 'کسی اور کاروبار کا سافٹ ویئر']].map((p) => `<option data-ur="${esc(p[1])}">${esc(p[0])}</option>`).join('')}</select></label>
+<fieldset><legend>${t(['Which parts?', 'کون سے حصے چاہئیں؟'])}</legend>${parts.map(([, h]) => `<label class="tick"><input type="checkbox" name="part" value="${esc(h[0])}" data-ur="${esc(h[1])}"><span>${t(h)}</span></label>`).join('')}</fieldset>
+<label><span>${t(['Anything else', 'کوئی اور بات'])}</span><textarea name="more" rows="3"></textarea></label>
+<button class="btn y" type="submit">${wa}<span>${t(['Open WhatsApp', 'واٹس ایپ کھولیں'])}</span></button></form></div></section>` });
 
 // ---- services
 page('services.html', { title: 'Services | Custom software, websites, design | TechNode', desc: 'Custom Windows software, websites, mobile apps, design, promo videos and support by Abdul Rauf, Tando Adam.', ask: software,

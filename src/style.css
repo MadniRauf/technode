@@ -159,7 +159,7 @@ form { display: grid; gap: 1.2rem; background: #fff; border-radius: 18px; paddin
 .badge .wa { bottom: 5rem; }
 .go { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.4rem; text-align: center; background: var(--blue); color: #fff; padding: 2rem; } .go img { width: 8rem; }
 
-@media (max-width: 68rem) {
+@media (max-width: 78rem) {
   .menu { display: block; } #nav { display: none; position: absolute; inset-inline: 0; top: 100%; background: var(--band); padding: .5rem var(--gap) 1.5rem; border-top: 1px solid rgb(255 255 255 / .25); box-shadow: 0 20px 30px rgb(0 0 0 / .25); }
   #nav.open { display: grid; } #nav a { padding-block: .85rem; font-size: 1.1rem; }
 }
@@ -180,3 +180,10 @@ form { display: grid; gap: 1.2rem; background: #fff; border-radius: 18px; paddin
 .hero.flat .wrap.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .course h3 a { position: relative; z-index: 1; text-decoration: none; } .course h3 a:hover { text-decoration: underline; }
 .room img:nth-child(6) { grid-column: auto; } @media (max-width: 56rem) { .room img:nth-child(6) { grid-column: 1 / -1; } }
+
+/* software.html */
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; } .parts img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border-radius: 10px; box-shadow: 0 14px 30px rgb(8 27 94 / .18); margin-bottom: 1.1rem; } .parts p { margin-top: .4rem; color: var(--soft); }
+.trades { list-style: none; padding: 0; } .trades li { border-bottom: 1px solid var(--rule); padding-block: .7rem; font-weight: 600; font-size: 1.1rem; } .trades a { text-underline-offset: .3em; }
+.faq details { border-bottom: 1px solid #b9c5e6; } .faq summary { cursor: pointer; padding-block: 1rem; font-weight: 700; font-size: 1.15rem; } .faq p { padding-bottom: 1.2rem; }
+fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .2rem 1rem; } legend { font-weight: 600; margin-bottom: .4rem; } .tick { display: flex; align-items: center; gap: .7rem; font-weight: 400; min-height: 2.75rem; cursor: pointer; } .tick input { width: 1.3rem; min-height: 1.3rem; height: 1.3rem; flex: none; accent-color: var(--blue); }
+@media (max-width: 56rem) { .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 34rem) { .parts { grid-template-columns: 1fr; } }

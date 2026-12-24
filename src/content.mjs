@@ -163,6 +163,22 @@ export const steps = [
   [['It is built around you', 'آپ کے مطابق تیاری'], ['Your forms, your rates, your bill format.', 'آپ کے فارم، آپ کے ریٹ، آپ کے بل کا انداز۔']],
   [['Installed and taught', 'تنصیب اور تربیت'], ['Set up on your computers, your staff trained, and support afterwards.', 'آپ کے کمپیوٹر پر تنصیب، عملے کی تربیت، اور بعد میں بھی مدد۔']],
 ];
+// software.html: the parts a business can ask for. picture, name, text
+export const parts = [
+  ['pakwan-bill', ['Bills and sales', 'بل اور فروخت'], ['The bill is printed at the counter, the advance is taken off, and the customer’s old bills stay in one place.', 'کاؤنٹر پر بل چھپتا ہے، ایڈوانس خود کٹ جاتا ہے، اور گاہک کے پرانے بل ایک ہی جگہ رہتے ہیں۔']],
+  ['pakwan-stock', ['Stock', 'اسٹاک'], ['How much is left, what it is worth, and a warning when an item runs low.', 'کتنا سامان باقی ہے، کتنے کا ہے، اور کم ہونے پر اطلاع۔']],
+  ['solar-outstanding', ['Credit and recovery', 'ادھار اور وصولی'], ['Who owes how much, bill by bill.', 'کس گاہک سے کتنی رقم لینی ہے، ہر بل کے حساب سے۔']],
+  ['pakwan-salary', ['Staff and salaries', 'عملہ اور تنخواہیں'], ['Attendance and advances are already counted in the salary sheet.', 'تنخواہ شیٹ میں حاضری اور ایڈوانس پہلے سے شامل ہوتے ہیں۔']],
+  ['hms-profit', ['Accounts and profit', 'کھاتے اور منافع'], ['Cash book, ledgers, and profit and loss, made from the daily entries.', 'کیش بک، کھاتے اور نفع نقصان، روز کے اندراج سے خود تیار۔']],
+  ['hms-dayclose', ['Day close and rights', 'دن بند کرنا اور اختیارات'], ['Cash expected against cash counted. Each person sees only the screens you allow.', 'دراز میں کتنی رقم ہونی چاہیے اور کتنی نکلی۔ ہر ملازم صرف وہی سکرین دیکھے جس کی آپ اجازت دیں۔']],
+];
+export const answers = [
+  [['What will it cost?', 'خرچہ کتنا ہوگا؟'], ['It depends on which parts you need. Tell me the work on WhatsApp and I will tell you the price before anything starts.', 'یہ اس پر ہے کہ آپ کو کون سے حصے چاہئیں۔ واٹس ایپ پر اپنا کام بتائیں، قیمت کام شروع ہونے سے پہلے بتا دی جائے گی۔']],
+  [['Does it need the internet?', 'کیا انٹرنیٹ ضروری ہے؟'], ['No. The Windows software runs on your own computer or office network.', 'نہیں۔ ونڈوز سافٹ ویئر آپ کے اپنے کمپیوٹر یا دفتر کے نیٹ ورک پر چلتا ہے۔']],
+  [['Will my staff be able to use it?', 'کیا میرا عملہ اسے چلا لے گا؟'], ['Yes. It is made around your own forms and bill, and your staff are trained when it is installed.', 'جی ہاں۔ یہ آپ ہی کے فارم اور بل کے مطابق بنتا ہے، اور لگاتے وقت عملے کو سکھایا جاتا ہے۔']],
+  [['Is my data safe?', 'کیا میرا ڈیٹا محفوظ رہے گا؟'], ['The data stays on your computer, with backup and restore, and a password for each user.', 'ڈیٹا آپ کے اپنے کمپیوٹر پر رہتا ہے، بیک اپ اور بحالی کے ساتھ، اور ہر صارف کا الگ پاس ورڈ۔']],
+];
+
 // other software already delivered: title, text, client, logo
 export const work = [
   [['Flour mill software', 'آٹا چکی سافٹ ویئر'], ['Wheat booking, grinding, delivery, token slips, customer ledger and cash.', 'گندم کی بکنگ، پسائی، ڈیلیوری، ٹوکن، گاہک کا کھاتہ اور کیش۔'], 'Perfect Aata Chaki', 'client-perfect'],
