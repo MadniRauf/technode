@@ -6,6 +6,7 @@ export const site = {
   counters: { 'madnirauf.github.io': 'fe5df0c928544d5aa6d66d9a8b6ec57a', 'technode-rauf.netlify.app': 'aa19e0161d59499b88d24a56d21a30f8' }, // Cloudflare Web Analytics site tags (public by design), one for each address
   whatsapp: '923003350311',
   phone: '0300-3350311',
+  channel: 'https://whatsapp.com/channel/0029VbEdfhXChq6I0mgzOi0Y',
   address: ['Shah Faisal Street, near Memon Hospital, Tando Adam, Sindh', 'شاہ فیصل اسٹریٹ، نزد میمن ہسپتال، نزد فیصل مسجد، ٹنڈو آدم، سندھ'],
   map: 'https://www.google.com/maps/search/?api=1&query=Technode+Computer+Education+Shah+Faisal+Street+Tando+Adam',
   social: [

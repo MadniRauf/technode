@@ -7,6 +7,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const t = (p) => Array.isArray(p) ? `<span class="en">${esc(p[0])}</span><span class="ur" lang="ur">${esc(p[1]).replace(/\d{4}-\d{7}/, '<span class="num">$&</span>')}</span>` : esc(p);
 const icon = (n) => readFileSync(`node_modules/bootstrap-icons/icons/${n}.svg`, 'utf8').replace(/ width="16" height="16"/, '').replace('<svg', '<svg aria-hidden="true"').replace(/ class="[^"]*"/, '').replace(/\s*\n\s*/g, '');
 const wa = icon('whatsapp');
+const follow = ['Follow our WhatsApp channel', 'واٹس ایپ چینل فالو کریں'];
 const size = (name) => { const b = readFileSync(`docs/img/${name}.webp`), k = b.toString('latin1', 12, 16); // width and height, so nothing jumps while loading
   if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
   if (k === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
@@ -56,7 +57,7 @@ ${bare || `<a class="skip" href="#main">${t(['Skip to the content', 'سیدھا 
 <p>${t(site.address)}</p>
 <div class="icons"><a ${href(ask)} aria-label="WhatsApp">${wa}</a>${site.social.map(([i, n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div></div>
 <div><h2>${t(['Software', 'سافٹ ویئر'])}</h2><ul>${products.map((p) => `<li><a href="${p.file}">${t(p.name)}</a></li>`).join('')}<li><a href="software.html">${t(['Software for your business', 'آپ کے کاروبار کا سافٹ ویئر'])}</a></li><li><a href="services.html">${t(['All services', 'تمام خدمات'])}</a></li></ul></div>
-<div><h2>${t(['TechNode', 'ٹیکنوڈ'])}</h2><ul>${pages.slice(6).map(([f, n]) => `<li><a href="${f}">${t(n)}</a></li>`).join('')}<li><a class="num" href="tel:+${site.whatsapp}">${site.phone}</a></li></ul></div>
+<div><h2>${t(['TechNode', 'ٹیکنوڈ'])}</h2><ul>${pages.slice(6).map(([f, n]) => `<li><a href="${f}">${t(n)}</a></li>`).join('')}<li><a href="${esc(site.channel)}" target="_blank" rel="noopener">${t(['WhatsApp channel', 'واٹس ایپ چینل'])}</a></li><li><a class="num" href="tel:+${site.whatsapp}">${site.phone}</a></li></ul></div>
 </div></footer>
 <a class="wa" ${href(ask)} aria-label="WhatsApp ${site.phone}">${wa}</a>`}
 <script type="module" src="js/app.js"></script>
@@ -76,7 +77,8 @@ function film(id) {
 }
 const films = (ids) => `<div class="films">${ids.map((id) => `<article>${film(id)}<h3><span>${t(videos[id].t)}</span>${videos[id].d ? `<span class="num">${videos[id].d}</span>` : ''}</h3></article>`).join('')}</div>`;
 const flow = (list) => `<ol class="flow">${list.map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol>`;
-const closing = (h, p, m, more = '') => `<section class="band"><div class="wrap">${head(h, p)}<div class="btns">${waBtn(m, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${more}</div></div></section>`;
+const channelBtn = () => `<a class="btn o" href="${esc(site.channel)}" target="_blank" rel="noopener">${icon('megaphone-fill')}<span>${t(follow)}</span></a>`;
+const closing = (h, p, m, more = '') => `<section class="band"><div class="wrap">${head(h, p)}<div class="btns">${waBtn(m, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${more}${channelBtn()}</div></div></section>`;
 
 // ---- home
 page('index.html', {
@@ -193,7 +195,7 @@ ${closing(['Work with me, or learn from me', 'مجھ سے کام کروائیں�
 const opt = (p) => `<option data-ur="${esc(p[1])}">${esc(p[0])}</option>`;
 page('contact.html', { title: 'Contact | TechNode, Tando Adam', desc: `WhatsApp ${site.phone}. ${site.address[0]}.`,
   body: `<section class="hero"><div class="wrap" style="align-items:start"><div><h1>${t(['Message me on WhatsApp', 'واٹس ایپ پر پیغام بھیجیں'])}</h1><p class="lead">${t(['Fill this in and WhatsApp opens with your message written. You press send.', 'یہ خانے بھریں، واٹس ایپ آپ کے لکھے پیغام کے ساتھ کھلے گا۔ بس سینڈ دبائیں۔'])}</p>
-<ul class="ways" style="margin-top:2rem"><li><a ${href(hello)}>${wa}<span class="num">${site.phone}</span></a></li><li><a href="tel:+${site.whatsapp}">${icon('telephone-fill')}<span>${t(['Call', 'کال کریں'])}</span></a></li><li><a href="${esc(site.map)}" target="_blank" rel="noopener">${icon('geo-alt-fill')}<span>${t(site.address)}</span></a></li>${site.social.map(([i, n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${icon(i)}<span>${n}</span></a></li>`).join('')}</ul></div>
+<ul class="ways" style="margin-top:2rem"><li><a ${href(hello)}>${wa}<span class="num">${site.phone}</span></a></li><li><a href="${esc(site.channel)}" target="_blank" rel="noopener">${icon('megaphone-fill')}<span>${t(follow)}</span></a></li><li><a href="tel:+${site.whatsapp}">${icon('telephone-fill')}<span>${t(['Call', 'کال کریں'])}</span></a></li><li><a href="${esc(site.map)}" target="_blank" rel="noopener">${icon('geo-alt-fill')}<span>${t(site.address)}</span></a></li>${site.social.map(([i, n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${icon(i)}<span>${n}</span></a></li>`).join('')}</ul></div>
 <form id="ask" data-to="${site.whatsapp}"><label><span>${t(['Your name', 'آپ کا نام'])}</span><input name="name" autocomplete="name"></label>
 <label><span>${t(['What do you need?', 'آپ کو کیا چاہیے؟'])}</span><select name="what">${[...products.map((p) => p.name), ['Other software for my business', 'کاروبار کے لیے دوسرا سافٹ ویئر'], ['A website or app', 'ویب سائٹ یا ایپ'], ['Design or video', 'ڈیزائن یا ویڈیو'], ...courses.map((c) => [`Course: ${c.name[0]}`, `کورس: ${c.name[1]}`])].map(opt).join('')}</select></label>
 <label><span>${t(['Anything else', 'کوئی اور بات'])}</span><textarea name="more" rows="4"></textarea></label>
