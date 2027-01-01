@@ -1,0 +1,51 @@
+# TechNode: software and computer courses by Abdul Rauf, Tando Adam, Pakistan
+
+> Shah Faisal Street, near Memon Hospital, Tando Adam, Sindh. WhatsApp 0300-3350311. Abdul Rauf (MCS) has 25 years of experience. He makes Windows business software, websites and apps, and teaches computer courses in the classroom and online. Every page is in English and Urdu (add ?lang=ur).
+
+## Software
+- [Hospital Management System (ہسپتال مینجمنٹ سسٹم)](https://technode-rauf.netlify.app/hms.html): One receipt at the counter. The token, the lab, the doctor’s share and the accounts follow by themselves.
+- [Pakwan and Catering Software (پکوان سینٹر اور کیٹرنگ سافٹ ویئر)](https://technode-rauf.netlify.app/pakwan.html): Say how many deghs. The ingredients, the kitchen sheet, the bill and the profit are ready.
+- [Solar Management System (سولر مینجمنٹ سسٹم)](https://technode-rauf.netlify.app/solar.html): Quote per watt, install, collect the instalments, and stand behind the warranty from one program.
+- [Software made for your business](https://technode-rauf.netlify.app/software.html): billing, stock, credit, salaries and profit in one program
+
+## Services
+- [Business software for Windows (ونڈوز کے لیے کاروباری سافٹ ویئر)](https://technode-rauf.netlify.app/services.html): Billing, stock, accounts and reports built around the way you already work. It runs on your own computer or office network.
+- [Websites and web apps (ویب سائٹ اور ویب ایپ)](https://technode-rauf.netlify.app/services.html): From a one-page introduction to an online store or a school portal.
+- [Mobile apps (موبائل ایپ)](https://technode-rauf.netlify.app/services.html): Android apps for your customers or your staff.
+- [Logo and brand design (لوگو اور برانڈ ڈیزائن)](https://technode-rauf.netlify.app/services.html): Logo, colours, posters, billboards and visiting cards that belong together.
+- [Promo and training videos (پرومو اور ٹریننگ ویڈیو)](https://technode-rauf.netlify.app/services.html): Urdu voice, real screens, clear captions. The videos on this site were made here.
+- [Support and staff training (سپورٹ اور عملے کی تربیت)](https://technode-rauf.netlify.app/services.html): Installation, data backup, new reports, and lessons for the people who will use it.
+
+## Courses
+- [DIT: Diploma in Information Technology (ڈی آئی ٹی: ڈپلومہ ان انفارمیشن ٹیکنالوجی)](https://technode-rauf.netlify.app/course-dit.html): MS Office, Typing, Web designing, Graphic designing, Internet and email, Freelancing
+- [ACIT: Advanced Diploma in IT (اے سی آئی ٹی: ایڈوانس ڈپلومہ)](https://technode-rauf.netlify.app/course-acit.html): MS Office, Graphic designing, Internet and email, IT tools
+- [CIT: Certificate in Information Technology (سی آئی ٹی: سرٹیفکیٹ ان انفارمیشن ٹیکنالوجی)](https://technode-rauf.netlify.app/course-cit.html): Computer basics, MS Office, Typing, Internet and email
+- [MS Office with typing (ایم ایس آفس اور ٹائپنگ)](https://technode-rauf.netlify.app/course-office.html): Word, Excel, PowerPoint, Access basics, Typing practice
+- [Advanced Excel (ایڈوانس ایکسل)](https://technode-rauf.netlify.app/course-excel.html): Advanced formulas, Data analysis, Dashboards
+- [Data entry and IT tools (ڈیٹا انٹری اور آئی ٹی ٹولز)](https://technode-rauf.netlify.app/course-dataentry.html): Data entry, Typing speed, Internet and email, IT tools
+- [Graphic designing (گرافک ڈیزائننگ)](https://technode-rauf.netlify.app/course-graphic.html): Photoshop, Illustrator, CorelDRAW, InPage, Canva, Logos and branding
+- [Video editing and 2D animation (ویڈیو ایڈیٹنگ اور ٹو ڈی اینیمیشن)](https://technode-rauf.netlify.app/course-video.html): Premiere Pro, After Effects, CapCut, Filmora, Camtasia, Cartoon animation
+- [Web designing (ویب ڈیزائننگ)](https://technode-rauf.netlify.app/course-web.html): HTML, CSS, Bootstrap, JavaScript, Responsive pages
+- [CSS 3 and Flexbox with real projects (سی ایس ایس 3 اور فلیکس باکس، اصل پروجیکٹس کے ساتھ)](https://technode-rauf.netlify.app/course-css.html): CSS 3, Flexbox, Page layouts, Real projects
+- [Full stack web development (فل اسٹیک ویب ڈیولپمنٹ)](https://technode-rauf.netlify.app/course-fullstack.html): HTML and CSS, JavaScript, React, Node, Databases
+- [Websites with WordPress (ورڈپریس سے ویب سائٹ)](https://technode-rauf.netlify.app/course-wordpress.html): Themes, Plugins, Online store, No coding needed
+- [Python for beginners (پائتھن، نئے طلبہ کے لیے)](https://technode-rauf.netlify.app/course-python.html): Fundamentals, Input and output, Conditions, Practical programs
+- [Help for BS CS, SE and IT students (بی ایس سی ایس، ایس ای اور آئی ٹی کے طلبہ کی مدد)](https://technode-rauf.netlify.app/course-university.html): C and C++, Python, Java, Web development, Semester projects, Lab assignments
+- [Digital marketing (ڈیجیٹل مارکیٹنگ)](https://technode-rauf.netlify.app/course-marketing.html): Social media marketing, SEO, Google Ads, Content creation
+- [Freelancing with SEO (فری لانسنگ اور ایس ای او)](https://technode-rauf.netlify.app/course-freelancing.html): Freelancing skills, SEO, Online earning
+- [YouTube master training (یوٹیوب ماسٹر ٹریننگ)](https://technode-rauf.netlify.app/course-youtube.html): Channel set-up, Making videos, Growing a channel
+- [Affiliate marketing (ایفیلی ایٹ مارکیٹنگ)](https://technode-rauf.netlify.app/course-affiliate.html): Choosing products, Promotion, Online income
+- [Computerised accounting (کمپیوٹرائزڈ اکاؤنٹنگ)](https://technode-rauf.netlify.app/course-accounting.html): Bills and invoices, Customer and supplier ledgers, Day book and cash book, Profit and loss
+- [English language (انگلش لینگویج)](https://technode-rauf.netlify.app/course-english.html): Speaking, Grammar, Vocabulary, Pronunciation, Interview preparation, IELTS basics
+- [Coaching classes (کوچنگ کلاسز)](https://technode-rauf.netlify.app/course-coaching.html): Up to class VII, all subjects, Classes IX and X, F.Sc, English, Maths, Science, Computer, Urdu, Islamiat
+- [Kids’ language and technology camp (بچوں کا لینگویج اور ٹیکنالوجی کیمپ)](https://technode-rauf.netlify.app/course-kids.html): MS Office for kids, Canva designing, Basic coding and logic, Fun projects
+
+## More
+- [Videos](https://technode-rauf.netlify.app/videos.html)
+- [About Abdul Rauf](https://technode-rauf.netlify.app/about.html)
+- [Contact](https://technode-rauf.netlify.app/contact.html)
+- [Facebook](https://www.facebook.com/TechNodeEducation)
+- [Instagram](https://www.instagram.com/rauftdm92/)
+- [LinkedIn](https://www.linkedin.com/in/abdul-rauf-technode-tdm/)
+- [YouTube](https://www.youtube.com/channel/UCoU8zhZyvv8G30BFBXVU38w)
+- [GitHub](https://github.com/MadniRauf)

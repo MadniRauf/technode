@@ -81,7 +81,9 @@ const channelBtn = () => `<a class="btn o" href="${esc(site.channel)}" target="_
 const closing = (h, p, m, more = '') => `<section class="band"><div class="wrap">${head(h, p)}<div class="btns">${waBtn(m, [`WhatsApp ${site.phone}`, `واٹس ایپ ${site.phone}`])}${more}${channelBtn()}</div></div></section>`;
 
 // ---- home
+const business = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': ['LocalBusiness', 'EducationalOrganization'], name: 'TechNode Computer Education & English Language Center', alternateName: 'ٹیکنوڈ کمپیوٹر ایجوکیشن', url: site.url, image: `${site.url}img/share.jpg`, telephone: `+${site.whatsapp}`, hasMap: site.map, founder: { '@type': 'Person', name: 'Abdul Rauf' }, address: { '@type': 'PostalAddress', streetAddress: 'Shah Faisal Street, near Memon Hospital', addressLocality: 'Tando Adam', addressRegion: 'Sindh', addressCountry: 'PK' }, sameAs: site.social.map(([, , u]) => u.split('?')[0]) })}</script>`;
 page('index.html', {
+  head: business,
   title: 'Abdul Rauf | TechNode: business software and computer courses, Tando Adam',
   desc: 'Hospital, catering and solar management software, custom software and websites, and computer courses in Tando Adam. WhatsApp 0300-3350311.',
   body: `<section class="hero"><div class="wrap"><div>
@@ -219,5 +221,14 @@ writeFileSync('docs/js/app.js', (await transform(readFileSync('src/app.js', 'utf
 writeFileSync('docs/css/style.css', (await transform(readFileSync('src/style.css', 'utf8'), { loader: 'css', minify: true })).code);
 writeFileSync('docs/.nojekyll', '');
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
-writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
+// llms.txt: a plain summary that AI assistants can read
+const facts = [
+  '# TechNode: software and computer courses by Abdul Rauf, Tando Adam, Pakistan', '',
+  `> ${site.address[0]}. WhatsApp ${site.phone}. Abdul Rauf (MCS) has 25 years of experience. He makes Windows business software, websites and apps, and teaches computer courses in the classroom and online. Every page is in English and Urdu (add ?lang=ur).`, '',
+  '## Software', ...products.map((p) => `- [${p.name[0]} (${p.name[1]})](${site.url}${p.file}): ${p.line[0]}`), `- [Software made for your business](${site.url}software.html): billing, stock, credit, salaries and profit in one program`, '',
+  '## Services', ...services.map(([n, d]) => `- [${n[0]} (${n[1]})](${site.url}services.html): ${d[0]}`), '',
+  '## Courses', ...courses.map((c) => `- [${c.name[0]} (${c.name[1]})](${site.url}course-${c.id}.html): ${c.parts.join(', ')}`), '',
+  '## More', `- [Videos](${site.url}videos.html)`, `- [About Abdul Rauf](${site.url}about.html)`, `- [Contact](${site.url}contact.html)`, ...site.social.map(([, n, u]) => `- [${n}](${u.split('?')[0]})`), ''];
+writeFileSync('docs/llms.txt', facts.join('\n'));
 console.log(`built ${pages.length + 2 + courses.length} pages, ${courses.length} courses`);
