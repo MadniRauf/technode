@@ -66,11 +66,12 @@ const sheets = document.querySelector('.sheets');
 if (sheets) {
   const all = [...sheets.children], pager = document.querySelector('.pager');
   if (matchMedia('(max-width: 60rem)').matches) document.querySelector('.toc').open = all.length > 10;
-  const load = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.backgroundImage = `url(${sheets.dataset.pages}${e.target.id.slice(1)}.webp)`; load.unobserve(e.target); } }), { rootMargin: '900px' });
+  const show = (s) => { if (s && !s.style.backgroundImage) s.style.backgroundImage = `url(${sheets.dataset.pages}${s.id.slice(1)}.webp)`; };
+  const load = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); load.unobserve(e.target); } }), { rootMargin: '900px' });
   const now = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pager.hidden = false; pager.querySelector('b').textContent = e.target.id.slice(1); } }), { rootMargin: '-45% 0px -45% 0px' });
   all.forEach((s) => { load.observe(s); now.observe(s); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) pager.hidden = true; }).observe(sheets);
   // straight to the page: a smooth scroll would load every page on the way
-  document.querySelector('.toc').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); history.pushState(null, '', a.hash); document.querySelector(a.hash).scrollIntoView({ behavior: 'instant' }); });
+  document.querySelector('.toc').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const s = document.querySelector(a.hash); show(s); show(s.nextElementSibling); history.pushState(null, '', a.hash); s.scrollIntoView({ behavior: 'instant' }); });
   for (const ev of ['contextmenu', 'dragstart', 'copy']) sheets.addEventListener(ev, (e) => e.preventDefault());
 }
