@@ -40,6 +40,22 @@
 - [Coaching classes (کوچنگ کلاسز)](https://technode-rauf.netlify.app/course-coaching.html): Up to class VII, all subjects, Classes IX and X, F.Sc, English, Maths, Science, Computer, Urdu, Islamiat
 - [Kids’ language and technology camp (بچوں کا لینگویج اور ٹیکنالوجی کیمپ)](https://technode-rauf.netlify.app/course-kids.html): MS Office for kids, Canva designing, Basic coding and logic, Fun projects
 
+## Guides
+- [Pakwan and catering: Complete manual (مکمل ہدایت نامہ)](https://technode-rauf.netlify.app/guide-pakwan-manual.html): Every screen step by step: setup, order, advance, kitchen, bill, staff, reports and backup. 47 pages in Urdu.
+- [Pakwan and catering: Learn the program in seven days (سات دن میں پورا پروگرام سیکھیں)](https://technode-rauf.netlify.app/guide-pakwan-steps.html): Nine short lessons to learn alone, and which report to open when. 44 pages in Urdu.
+- [Pakwan and catering: Twelve order examples (آرڈر کی 12 مثالیں)](https://technode-rauf.netlify.app/guide-pakwan-orders.html): Full catering, cooking only, the customer’s own meat, pickup, delivery, and rates per degh, kg, mann or plate. 24 pages in Urdu.
+- [Pakwan and catering: The settings, line by line (سیٹنگز، ایک ایک لائن)](https://technode-rauf.netlify.app/guide-pakwan-settings.html): What every setting does, and the four things never to do. 23 pages in Urdu.
+- [Pakwan and catering: 145 questions answered (145 سوالوں کے جواب)](https://technode-rauf.netlify.app/guide-pakwan-faq.html): Can the program do this? Customers, orders, bills, suppliers, stock, staff and profit. 9 pages in Urdu.
+- [Pakwan and catering: Quick help in Urdu (فوری مدد، اردو میں)](https://technode-rauf.netlify.app/guide-pakwan-help-ur.html): Each job in four or five lines. 8 pages in Urdu.
+- [Pakwan and catering: Quick help in English (فوری مدد، انگریزی میں)](https://technode-rauf.netlify.app/guide-pakwan-help-en.html): Each job in four or five lines. 8 pages in English.
+- [Hospital: Complete manual (مکمل ہدایت نامہ)](https://technode-rauf.netlify.app/guide-hms-manual.html): Every screen and every box, with pictures: reception, OPD, laboratory, wards, accounts, setup and reports. 124 pages in Urdu.
+- [Hospital: Closing the counter’s day (کاؤنٹر کا دن بند کرنا)](https://technode-rauf.netlify.app/guide-hms-day-close.html): Expected cash, counted cash, and what to do when they differ. 17 pages in Urdu.
+- [Hospital: Typing a rate at the counter (کاؤنٹر پر ریٹ لکھنا)](https://technode-rauf.netlify.app/guide-hms-rate-typing.html): Plaster and other services whose price changes, and the report that watches them. 6 pages in Urdu.
+- [Hospital: Services and their rates (سروس اور ریٹ ماسٹر)](https://technode-rauf.netlify.app/guide-hms-rates.html): A new service, a new rate, day and night prices, and discounts. 26 pages in Urdu.
+- [Hospital: Doctor’s fee and share (ڈاکٹر کی فیس اور حصہ)](https://technode-rauf.netlify.app/guide-hms-doctor-fee.html): Fee by shift, percent or fixed share, schedule and settlement. 21 pages in Urdu.
+- [Hospital: Settling with a doctor (ڈاکٹر کا حساب)](https://technode-rauf.netlify.app/guide-hms-settlement.html): Work out the share, deduct, pay in part, post and cancel, with five examples. 19 pages in Urdu.
+- [Hospital: Salaries in five steps (تنخواہ، پانچ قدموں میں)](https://technode-rauf.netlify.app/guide-hms-salary.html): Staff list, advances, the month’s sheet, print and post. 14 pages in Urdu.
+
 ## More
 - [Videos](https://technode-rauf.netlify.app/videos.html)
 - [About Abdul Rauf](https://technode-rauf.netlify.app/about.html)

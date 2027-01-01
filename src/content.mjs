@@ -216,3 +216,22 @@ export const videos = {
   JcBhdT7lBGM: { t: ['MS Word: tables, part 2', 'ایم ایس ورڈ: ٹیبل، حصہ 2'], g: 'lesson' },
   hrOXqdNy1FU: { t: ['Useful Windows shortcut keys', 'ونڈوز کی کارآمد شارٹ کٹ کیز'], g: 'lesson' },
 };
+
+// The written guides. Their pages are pictures in docs/guide-pages, made in tools/guides; the contents lists are in src/guides.json.
+// [id, product, language of the guide, [name], [what it answers], YouTube video]
+export const guides = [
+  ['pakwan-manual', 'pakwan', 'ur', ['Complete manual', 'مکمل ہدایت نامہ'], ['Every screen step by step: setup, order, advance, kitchen, bill, staff, reports and backup.', 'ہر سکرین قدم بہ قدم: تیاری، آرڈر، ایڈوانس، کچن، بل، عملہ، رپورٹیں اور بیک اپ۔'], 'RQvLYyU6ai4'],
+  ['pakwan-steps', 'pakwan', 'ur', ['Learn the program in seven days', 'سات دن میں پورا پروگرام سیکھیں'], ['Nine short lessons to learn alone, and which report to open when.', 'اکیلے سیکھنے کے لیے نو چھوٹے سبق، اور کون سی رپورٹ کب دیکھیں۔'], 'ywwpVgk6gHk'],
+  ['pakwan-orders', 'pakwan', 'ur', ['Twelve order examples', 'آرڈر کی 12 مثالیں'], ['Full catering, cooking only, the customer’s own meat, pickup, delivery, and rates per degh, kg, mann or plate.', 'مکمل کیٹرنگ، صرف پکوائی، گاہک کا اپنا سامان، پک اپ، ڈیلیوری، اور ریٹ فی دیگ، کلو، من یا پلیٹ۔'], 'uCFnvjJLgSE'],
+  ['pakwan-settings', 'pakwan', 'ur', ['The settings, line by line', 'سیٹنگز، ایک ایک لائن'], ['What every setting does, and the four things never to do.', 'ہر سیٹنگ کیا کرتی ہے، اور وہ چار کام جو کبھی نہ کریں۔'], '0OaVbvzz1WQ'],
+  ['pakwan-faq', 'pakwan', 'ur', ['145 questions answered', '145 سوالوں کے جواب'], ['Can the program do this? Customers, orders, bills, suppliers, stock, staff and profit.', 'کیا پروگرام یہ کر سکتا ہے؟ گاہک، آرڈر، بل، سپلائر، اسٹاک، عملہ اور منافع۔'], 'rnTjKD-IKOY'],
+  ['pakwan-help-ur', 'pakwan', 'ur', ['Quick help in Urdu', 'فوری مدد، اردو میں'], ['Each job in four or five lines.', 'ہر کام چار پانچ سطروں میں۔'], 'JIyoEWQhV9o'],
+  ['pakwan-help-en', 'pakwan', 'en', ['Quick help in English', 'فوری مدد، انگریزی میں'], ['Each job in four or five lines.', 'ہر کام چار پانچ سطروں میں، انگریزی میں۔'], 'z87mcfSndTc'],
+  ['hms-manual', 'hms', 'ur', ['Complete manual', 'مکمل ہدایت نامہ'], ['Every screen and every box, with pictures: reception, OPD, laboratory, wards, accounts, setup and reports.', 'ہر سکرین اور ہر خانہ، تصویروں کے ساتھ: ریسپشن، او پی ڈی، لیبارٹری، وارڈ، کھاتے، ترتیب اور رپورٹیں۔'], 'wnVT7GCkC3E'],
+  ['hms-day-close', 'hms', 'ur', ['Closing the counter’s day', 'کاؤنٹر کا دن بند کرنا'], ['Expected cash, counted cash, and what to do when they differ.', 'دراز میں کتنا ہونا چاہیے، کتنا گنا گیا، اور فرق آئے تو کیا کریں۔'], 'wnVT7GCkC3E'],
+  ['hms-rate-typing', 'hms', 'ur', ['Typing a rate at the counter', 'کاؤنٹر پر ریٹ لکھنا'], ['Plaster and other services whose price changes, and the report that watches them.', 'پلستر جیسی سروس جس کا ریٹ بدلتا ہے، اور اس کی نگرانی کی رپورٹ۔'], 'wnVT7GCkC3E'],
+  ['hms-rates', 'hms', 'ur', ['Services and their rates', 'سروس اور ریٹ ماسٹر'], ['A new service, a new rate, day and night prices, and discounts.', 'نئی سروس، نیا ریٹ، دن اور رات کی قیمت، اور رعایت۔']],
+  ['hms-doctor-fee', 'hms', 'ur', ['Doctor’s fee and share', 'ڈاکٹر کی فیس اور حصہ'], ['Fee by shift, percent or fixed share, schedule and settlement.', 'شفٹ کے حساب سے فیس، فیصد یا مقررہ حصہ، شیڈول اور سیٹلمنٹ۔']],
+  ['hms-settlement', 'hms', 'ur', ['Settling with a doctor', 'ڈاکٹر کا حساب'], ['Work out the share, deduct, pay in part, post and cancel, with five examples.', 'حصہ نکالنا، کٹوتی، آدھی ادائیگی، پوسٹ اور منسوخ، پانچ مثالوں کے ساتھ۔']],
+  ['hms-salary', 'hms', 'ur', ['Salaries in five steps', 'تنخواہ، پانچ قدموں میں'], ['Staff list, advances, the month’s sheet, print and post.', 'ملازموں کی فہرست، ایڈوانس، مہینے کی شیٹ، پرنٹ اور پوسٹ۔']],
+];

@@ -1,7 +1,7 @@
 // Writes the finished site into docs/. Run: npm run build
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { build, transform } from 'esbuild';
-import { site, products, courses, courseKinds, services, steps, work, parts, answers, reviews, videos } from './src/content.mjs';
+import { guides, site, products, courses, courseKinds, services, steps, work, parts, answers, reviews, videos } from './src/content.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const t = (p) => Array.isArray(p) ? `<span class="en">${esc(p[0])}</span><span class="ur" lang="ur">${esc(p[1]).replace(/\d{4}-\d{7}/, '<span class="num">$&</span>')}</span>` : esc(p);
@@ -25,7 +25,7 @@ const href = (m) => `href="${esc(link(m[0]))}" data-wa-ur="${esc(link(m[1]))}" t
 const waBtn = (m, label = ['Ask on WhatsApp', 'واٹس ایپ پر پوچھیں'], cls = 'btn y') => `<a class="${cls}" ${href(m)}>${wa}<span>${t(label)}</span></a>`;
 const btn = (to, label) => `<a class="btn o" href="${to}">${t(label)}</a>`;
 
-const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['software.html', ['Your business', 'آپ کا کاروبار']], ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
+const pages = [['index.html', ['Home', 'ہوم']], ...products.map((p) => [p.file, p.short]), ['software.html', ['Your business', 'آپ کا کاروبار']], ['services.html', ['Services', 'خدمات']], ['courses.html', ['Courses', 'کورسز']], ['videos.html', ['Videos', 'ویڈیوز']], ['guides.html', ['Guides', 'گائیڈز']], ['about.html', ['About', 'تعارف']], ['contact.html', ['Contact', 'رابطہ']]];
 const early = `(function(d,l){try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}l=l||((navigator.language||'').slice(0,2)==='ur'?'ur':'en');if(l==='ur'){d.lang='ur';d.dir='rtl'}if(/netlify\\.app$/.test(location.hostname))d.classList.add('badge')})(document.documentElement)`;
 
 function page(file, { title, desc, theme = '', body, ask = hello, bare = '', head = '', card = '', ur }) {
@@ -104,6 +104,9 @@ ${products.map((p) => `<article class="prod" data-theme="${p.id}"><div><h3>${t(p
 ${closing(['Tell me what you need', 'بتائیں آپ کو کیا چاہیے'], ['Software for your business, or a seat in the next class.', 'کاروبار کے لیے سافٹ ویئر، یا اگلی کلاس میں داخلہ۔'], hello)}`,
 });
 
+const book = JSON.parse(readFileSync('src/guides.json', 'utf8'));
+const guideList = (id) => `<ul class="guides">${guides.filter((g) => g[1] === id).map(([k, , l, n, d]) => `<li><a href="guide-${k}.html"><h3>${t(n)}</h3><p>${t(d)}</p><small>${t([`${book[k].n} pages, in ${l === 'ur' ? 'Urdu' : 'English'}`, `${book[k].n} صفحے، ${l === 'ur' ? 'اردو' : 'انگریزی'} میں`])}</small></a></li>`).join('')}</ul>`;
+
 // ---- the three programs
 for (const p of products) {
   const m = about(...p.ask);
@@ -116,6 +119,7 @@ for (const p of products) {
 <div>${p.shots.map(([f, n, d], i) => `<div role="tabpanel" id="${f}" aria-labelledby="t-${f}"${i ? ' hidden' : ''}><div class="shot tilt">${img(f, `${p.name[0]}: ${n[0]}`)}</div><p>${t(d)}</p></div>`).join('')}</div></div></div></section>
 <section><div class="wrap">${head(['What it covers', 'اس میں کیا کیا ہے'])}<div class="feat">${p.features.map(([h, l]) => `<div><h3>${t(h)}</h3><ul>${l.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section class="mist" id="video"><div class="wrap">${head(['Watch it working', 'چلتا ہوا دیکھیں'])}${films(p.videos)}</div></section>
+${guides.some((g) => g[1] === p.id) ? `<section><div class="wrap">${head(['Guides to read', 'پڑھنے کی گائیڈز'])}${guideList(p.id)}</div></section>` : ''}
 ${closing(['See it on your own work', 'اپنے کام پر چلتا دیکھیں'], ['Send a message, and I will show you the program with an example from your business.', 'ایک پیغام بھیجیں، میں آپ کے کاروبار کی مثال سے پروگرام دکھاؤں گا۔'], m)}`,
   });
 }
@@ -177,6 +181,22 @@ page('videos.html', { title: 'Videos | TechNode', desc: 'Introductions, software
 <section><div class="wrap light">${head(['Lessons', 'اسباق'])}${films(group('lesson'))}<div class="btns"><a class="btn o" href="${esc(site.social[3][2])}" target="_blank" rel="noopener">${icon('youtube')}<span>${t(['Subscribe on YouTube', 'یوٹیوب پر سبسکرائب کریں'])}</span></a></div></div></section>
 ${closing(['Seen something close to your work?', 'اپنے کام جیسی کوئی چیز نظر آئی؟'], null, hello)}` });
 
+// ---- guides: read here, page by page, as pictures. The files themselves are never on the site.
+page('guides.html', { title: 'Software guides in Urdu | TechNode', desc: 'Step by step guides in Urdu for the Hospital Management System and the Pakwan and Catering Software. Read them free on this page.',
+  body: `<section class="hero flat"><div class="wrap"><div><h1>${t(['Stuck on a screen? Read it here', 'کہیں اٹک گئے؟ یہاں پڑھ لیں'])}</h1><p class="lead">${t(['Every guide opens on your phone. Choose the job from the list, and it takes you to that page.', 'ہر گائیڈ موبائل پر کھل جاتی ہے۔ فہرست سے اپنا کام چنیں، سیدھا اسی صفحے پر پہنچ جائیں گے۔'])}</p></div></div></section>
+${products.filter((p) => guides.some((g) => g[1] === p.id)).map((p, i) => `<section${i % 2 ? '' : ' class="mist"'} id="${p.id}"><div class="wrap">${head(p.name)}${guideList(p.id)}</div></section>`).join('')}
+${closing(['Did not find the answer?', 'جواب نہیں ملا؟'], ['Send a picture of the screen on WhatsApp.', 'سکرین کی تصویر واٹس ایپ پر بھیج دیں۔'], hello, btn('videos.html', ['Watch the videos', 'ویڈیوز دیکھیں']))}` });
+for (const [k, pid, l, n, d, v] of guides) {
+  const b = book[k], p = products.find((x) => x.id === pid), m = [`Assalam o Alaikum, I am reading the guide "${n[0]}" (${p.name[0]}) and need help.`, `السلام علیکم، میں گائیڈ "${n[1]}" (${p.name[1]}) پڑھ رہا ہوں، مجھے مدد چاہیے۔`];
+  page(`guide-${k}.html`, { title: `${n[0]}: ${p.name[0]} (${n[1]}) | TechNode`, desc: `${d[0]} ${b.n} pages in ${l === 'ur' ? 'Urdu' : 'English'}.`, theme: pid, ask: m,
+    body: `<section class="hero flat guide-top"><div class="wrap"><div><p><a href="guides.html#${pid}">${t(['All guides', 'تمام گائیڈز'])}</a></p><h1>${t(n)}</h1><p class="lead">${t(p.name)}</p><p>${t(d)}</p><div class="btns">${v ? `<a class="btn y" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${icon('youtube')}<span>${t(['Watch the video', 'ویڈیو دیکھیں'])}</span></a>` : ''}${waBtn(m, ['Ask about this', 'اس بارے میں پوچھیں'], v ? 'btn o' : 'btn y')}</div></div></div></section>
+<section class="mist"><div class="wrap reader"><details class="toc" open><summary>${t(['Contents', 'فہرست'])}</summary><ol dir="${l === 'ur' ? 'rtl' : 'ltr'}">${b.toc.map(([at, a, u]) => `<li><a href="#p${at}"><span>${u ? `<bdi lang="en">${esc(a)}</bdi> <bdi lang="ur">${esc(u)}</bdi>` : `<bdi${l === 'ur' ? ' lang="ur"' : ' lang="en"'}>${esc(a)}</bdi>`}</span><b>${at}</b></a></li>`).join('')}</ol></details>
+<div><p class="pinch">${t(['Spread two fingers on a page to enlarge it.', 'صفحہ بڑا کرنے کے لیے اس پر دو انگلیاں پھیلائیں۔'])}</p><div class="sheets" data-pages="guide-pages/${k}/" style="--w:${b.w};--h:${b.h}">${Array.from({ length: b.n }, (_, i) => `<div class="sheet" id="p${i + 1}" role="img" aria-label="Page ${i + 1} of ${b.n}"></div>`).join('')}</div></div>
+<noscript><p>Please turn on JavaScript to read the pages.</p></noscript></div></section>
+<div class="pager" hidden><a href="#main">${t(['Contents', 'فہرست'])}</a><span class="num"><b>1</b> / ${b.n}</span></div>
+${closing(['Still stuck?', 'اب بھی مشکل ہے؟'], ['Send a picture of the screen on WhatsApp.', 'سکرین کی تصویر واٹس ایپ پر بھیج دیں۔'], m)}` });
+}
+
 // ---- about
 const cv = [
   [['Teaching', 'تدریس'], ['25 years of teaching computer skills: DIT and CIT, office work, web and graphic designing, video editing, digital marketing and programming.', '25 سال سے کمپیوٹر کی تعلیم: ڈی آئی ٹی، سی آئی ٹی، آفس، ویب اور گرافک ڈیزائننگ، ویڈیو ایڈیٹنگ، ڈیجیٹل مارکیٹنگ اور پروگرامنگ۔']],
@@ -221,8 +241,8 @@ writeFileSync('docs/js/app.js', (await transform(readFileSync('src/app.js', 'utf
 writeFileSync('docs/css/style.css', (await transform(readFileSync('src/style.css', 'utf8'), { loader: 'css', minify: true })).code);
 writeFileSync('docs/.nojekyll', '');
 writeFileSync('docs/googlea801445ab437ef85.html', 'google-site-verification: googlea801445ab437ef85.html'); // Google Search Console: never remove
-writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
-writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
+writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nDisallow: /guide-pages/\nSitemap: ${site.url}sitemap.xml\n`);
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`]), ...guides.map(([k]) => [`guide-${k}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
 // llms.txt: a plain summary that AI assistants can read
 const facts = [
   '# TechNode: software and computer courses by Abdul Rauf, Tando Adam, Pakistan', '',
@@ -230,6 +250,7 @@ const facts = [
   '## Software', ...products.map((p) => `- [${p.name[0]} (${p.name[1]})](${site.url}${p.file}): ${p.line[0]}`), `- [Software made for your business](${site.url}software.html): billing, stock, credit, salaries and profit in one program`, '',
   '## Services', ...services.map(([n, d]) => `- [${n[0]} (${n[1]})](${site.url}services.html): ${d[0]}`), '',
   '## Courses', ...courses.map((c) => `- [${c.name[0]} (${c.name[1]})](${site.url}course-${c.id}.html): ${c.parts.join(', ')}`), '',
+  '## Guides', ...guides.map(([k, p, l, n, d]) => `- [${products.find((x) => x.id === p).short[0]}: ${n[0]} (${n[1]})](${site.url}guide-${k}.html): ${d[0]} ${book[k].n} pages in ${l === 'ur' ? 'Urdu' : 'English'}.`), '',
   '## More', `- [Videos](${site.url}videos.html)`, `- [About Abdul Rauf](${site.url}about.html)`, `- [Contact](${site.url}contact.html)`, ...site.social.map(([, n, u]) => `- [${n}](${u.split('?')[0]})`), ''];
 writeFileSync('docs/llms.txt', facts.join('\n'));
-console.log(`built ${pages.length + 2 + courses.length} pages, ${courses.length} courses`);
+console.log(`built ${pages.length + 2 + courses.length + guides.length} pages, ${courses.length} courses`);
