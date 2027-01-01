@@ -220,6 +220,7 @@ await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format:
 writeFileSync('docs/js/app.js', (await transform(readFileSync('src/app.js', 'utf8'), { minify: true, target: 'es2022' })).code);
 writeFileSync('docs/css/style.css', (await transform(readFileSync('src/style.css', 'utf8'), { loader: 'css', minify: true })).code);
 writeFileSync('docs/.nojekyll', '');
+writeFileSync('docs/googlea801445ab437ef85.html', 'google-site-verification: googlea801445ab437ef85.html'); // Google Search Console: never remove
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages, ...courses.map((c) => [`course-${c.id}.html`])].map(([f]) => `<url><loc>${site.url}${f === 'index.html' ? '' : f}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
 // llms.txt: a plain summary that AI assistants can read
